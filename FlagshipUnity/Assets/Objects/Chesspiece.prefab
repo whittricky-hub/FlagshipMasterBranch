@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4807867255826864486}
   - component: {fileID: 7138649586047022815}
   - component: {fileID: -3774860952080914726}
+  - component: {fileID: 6636473515678787337}
   m_Layer: 0
   m_Name: Chesspiece
   m_TagString: Untagged
@@ -104,7 +105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chessman
   controller: {fileID: 0}
-  movePlate: {fileID: 0}
+  movePlate: {fileID: 4753823986141608207, guid: 256c86672e5f53f4da0332fa90703bd4, type: 3}
   black_queen: {fileID: -2628853326628446179, guid: ab83e63dac8e61d4e9eff590bd03b97c, type: 3}
   black_knight: {fileID: -334450713805299198, guid: 7baa23f796313d54d84de897178955c5, type: 3}
   black_bishop: {fileID: -6414592721767173361, guid: 8d39cc7b93692e249ba54104b387f83f, type: 3}
@@ -117,3 +118,49 @@ MonoBehaviour:
   white_king: {fileID: -3792998861040722889, guid: 82d29ac40fe7e8f4a9639fec045c8573, type: 3}
   white_rook: {fileID: -8948728166497563328, guid: 849b402e9ab769b4eb25a2fc40a4675f, type: 3}
   white_pawn: {fileID: 5580225292014371162, guid: 0f493f541cdb33346975236e31ba96e0, type: 3}
+--- !u!61 &6636473515678787337
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5664820702308192637}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.2}
+    newSize: {x: 0.2, y: 0.2}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.2, y: 0.2}
+  m_EdgeRadius: 0
