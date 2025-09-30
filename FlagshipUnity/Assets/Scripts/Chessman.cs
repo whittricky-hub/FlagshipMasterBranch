@@ -85,15 +85,17 @@ public class Chessman : MonoBehaviour
         yBoard = y;
     }
 
-    private void OnMouseDown()
+    private void OnMouseUp()
     {
         Debug.Log(name);
         if (!controller.GetComponent<Game>().IsGameOver() && controller.GetComponent<Game>().GetCurrentPlayer() == player)
         {
 
-
-
             Debug.Log("Test");
+            //DestroyDropdowns();
+
+            //InitiateDropDowns();
+
             //Remove all moveplates relating to previously selected piece
             DestroyMovePlates();
 
@@ -101,7 +103,24 @@ public class Chessman : MonoBehaviour
             InitiateMovePlates();
         }
     }
+    public void DestroyDropdowns()
+    {
+        GameObject[] dropDowns = GameObject.FindGameObjectsWithTag("Dropdown");
+        for (int i = 0; i < dropDowns.Length; i++)
+        {
+            Destroy(dropDowns[i]); //Be careful with this function "Destroy" it is asynchronous
+        }
+    }
 
+    public void InitiateDropDowns()
+    {
+        switch (this.name)
+        {
+            case "dropdown":
+                break;
+        }
+
+    }
     public void DestroyMovePlates()
     {
         //Destroy old MovePlates
