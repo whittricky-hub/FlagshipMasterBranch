@@ -125,4 +125,8 @@ public class Game : MonoBehaviour
 
         GameObject.FindGameObjectWithTag("RestartText").GetComponent<Text>().enabled = true;
     }
+    public void ButtonPress()
+    {
+        Debug.Log("The button has been pressed");
+    }
 }
