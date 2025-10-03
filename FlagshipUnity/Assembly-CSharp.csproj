@@ -62,6 +62,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\Game.cs" />
+    <Compile Include="Assets\Scripts\ActionBar.cs" />
     <Compile Include="Assets\Scripts\Chessman.cs" />
     <Compile Include="Assets\Scripts\MovePlate.cs" />
   </ItemGroup>

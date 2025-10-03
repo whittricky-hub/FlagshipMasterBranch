@@ -5,9 +5,6 @@ TagManager:
   serializedVersion: 3
   tags:
   - MovePlate
-  - WinnerText
-  - RestartTag
-  - DropdownOptions
   layers:
   - Default
   - TransparentFX

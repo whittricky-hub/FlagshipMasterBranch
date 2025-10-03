@@ -22,6 +22,9 @@ public class Chessman : MonoBehaviour
     public Sprite black_queen, black_knight, black_bishop, black_king, black_rook, black_pawn;
     public Sprite white_queen, white_knight, white_bishop, white_king, white_rook, white_pawn;
 
+   
+
+
     public void Activate()
     {
         //Get the game controller
@@ -129,14 +132,16 @@ public class Chessman : MonoBehaviour
         //It is a button), give it a name according to what piece you have just clicked, and give it a boolean if you clicked (this will come later)
     }
 
-    public void InitiatePieceAction()
-    {
+    public void InitiatePieceMovement(){
+        //want every chessman to reference the actionBar
+        //
+        
         switch (this.name)
         {
             case "black_queen":
             case "white_queen":
                 //If(ButtonPressMove()){      If, after you clicked this chess piece, you clicked the button for move, then create the move plates
-                LineMovePlate(1, 0);        
+                LineMovePlate(1, 0);
                 LineMovePlate(0, 1);
                 LineMovePlate(1, 1);
                 LineMovePlate(-1, 0);
@@ -145,49 +150,59 @@ public class Chessman : MonoBehaviour
                 LineMovePlate(-1, 1);
                 LineMovePlate(1, -1);
                 break;
-                //}                     
-                //else{     aka ButtonPressAttack();
-                //
-                //      break;
-                //}
+            //}                     
+            //else{     aka ButtonPressAttack();
+            //
+            //      break;
+            //}
             case "black_knight":
-                    case "white_knight":
-                        LMovePlate();
-                        break;
-                    case "black_bishop":
-                    case "white_bishop":
-                        LineMovePlate(1, 1);
-                        LineMovePlate(1, -1);
-                        LineMovePlate(-1, 1);
-                        LineMovePlate(-1, -1);
-                        break;
-                    case "black_king":
-                    case "white_king":
-                        SurroundMovePlate();
-                        break;
-                    case "black_rook":
-                    case "white_rook":
-                        LineMovePlate(1, 0);
-                        LineMovePlate(0, 1);
-                        LineMovePlate(-1, 0);
-                        LineMovePlate(0, -1);
-                        break;
-                    case "black_pawn":
-                        PawnMovePlate(xBoard, yBoard - 1);
-                        break;
-                    case "white_pawn":
-                        PawnMovePlate(xBoard, yBoard + 1);
-                        break;
-                    default:
-                        DestroyMovePlates();
-                        break;
-                    }
+            case "white_knight":
+                LMovePlate();
+                break;
+            case "black_bishop":
+            case "white_bishop":
+                LineMovePlate(1, 1);
+                LineMovePlate(1, -1);
+                LineMovePlate(-1, 1);
+                LineMovePlate(-1, -1);
+                break;
+            case "black_king":
+            case "white_king":
+                SurroundMovePlate();
+                break;
+            case "black_rook":
+            case "white_rook":
+                LineMovePlate(1, 0);
+                LineMovePlate(0, 1);
+                LineMovePlate(-1, 0);
+                LineMovePlate(0, -1);
+                break;
+            case "black_pawn":
+                PawnMovePlate(xBoard, yBoard - 1);
+                break;
+            case "white_pawn":
+                PawnMovePlate(xBoard, yBoard + 1);
+                break;
+            default:
+                DestroyMovePlates();
+                break;
+        }
+    }
+    public void InitiatePieceAction()
+    {
+        //click on a piece
+        //if (hit move button)
+        //then intiatepieceMovement
+        // if (hit attack button)
+        // then call intiatepieceattack
+        ActionBar.Instance.OnSelectPiece(this);     //Access to the action bar everywhere
+        //Call a chessman piece to give to the actionbar
+        
+
+       
     }
 
-    public void ButtonPressMove()
-    {
-        //MoveButton.OnPress();
-    }
+ 
     public void LineMovePlate(int xIncrement, int yIncrement)
     {
         Game sc = controller.GetComponent<Game>();
@@ -195,14 +210,14 @@ public class Chessman : MonoBehaviour
         int x = xBoard + xIncrement;
         int y = yBoard + yIncrement;
 
-        while (sc.PositionOnBoard(x, y) && sc.GetPosition(x, y) == null)
+        while (sc.IsPositionOnBoard(x, y) && sc.GetPosition(x, y) == null)
         {
             MovePlateSpawn(x, y);
             x += xIncrement;
             y += yIncrement;
         }
 
-        if (sc.PositionOnBoard(x, y) && sc.GetPosition(x, y).GetComponent<Chessman>().player != player)
+        if (sc.IsPositionOnBoard(x, y) && sc.GetPosition(x, y).GetComponent<Chessman>().player != player)
         {
             MovePlateAttackSpawn(x, y);
         }
@@ -235,7 +250,7 @@ public class Chessman : MonoBehaviour
     public void PointMovePlate(int x, int y)
     {
         Game sc = controller.GetComponent<Game>();
-        if (sc.PositionOnBoard(x, y))
+        if (sc.IsPositionOnBoard(x, y))
         {
             GameObject cp = sc.GetPosition(x, y);
 
@@ -253,19 +268,19 @@ public class Chessman : MonoBehaviour
     public void PawnMovePlate(int x, int y)
     {
         Game sc = controller.GetComponent<Game>();
-        if (sc.PositionOnBoard(x, y))
+        if (sc.IsPositionOnBoard(x, y))
         {
             if (sc.GetPosition(x, y) == null)
             {
                 MovePlateSpawn(x, y);
             }
 
-            if (sc.PositionOnBoard(x + 1, y) && sc.GetPosition(x + 1, y) != null && sc.GetPosition(x + 1, y).GetComponent<Chessman>().player != player)
+            if (sc.IsPositionOnBoard(x + 1, y) && sc.GetPosition(x + 1, y) != null && sc.GetPosition(x + 1, y).GetComponent<Chessman>().player != player)
             {
                 MovePlateAttackSpawn(x + 1, y);
             }
 
-            if (sc.PositionOnBoard(x - 1, y) && sc.GetPosition(x - 1, y) != null && sc.GetPosition(x - 1, y).GetComponent<Chessman>().player != player)
+            if (sc.IsPositionOnBoard(x - 1, y) && sc.GetPosition(x - 1, y) != null && sc.GetPosition(x - 1, y).GetComponent<Chessman>().player != player)
             {
                 MovePlateAttackSpawn(x - 1, y);
             }
@@ -316,8 +331,5 @@ public class Chessman : MonoBehaviour
         mpScript.SetReference(gameObject);
         mpScript.SetCoords(matrixX, matrixY);
     }
-    public void ButtonPress()
-    {
-        Debug.Log("The button has been pressed");
-    }
+  
 }
