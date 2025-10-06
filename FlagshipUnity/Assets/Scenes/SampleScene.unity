@@ -448,7 +448,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa908487621e28e4b906cce7916c3212, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActionBar
-  buttonPanel: {fileID: 0}
+  buttonPanel: {fileID: 1070344931}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
