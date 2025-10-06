@@ -7,7 +7,7 @@ using UnityEngine.UI;
 //Change name "game" to be gameManager - be specific, be easy to understand
 //Want to be a singleton
 
-public class Game : MonoBehaviour
+public class Game : MonoBehaviour       //Monobehavior = base class of a component/ unity item
 {
     //Reference from Unity IDE
     public GameObject chesspiece;
