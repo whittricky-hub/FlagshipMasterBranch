@@ -12,15 +12,10 @@ public class UnitControl : MonoBehaviour
     private PlayerState owner;
 
     public BoardMask moveablePositions;
-    public Vector3Int Position
-    {
-        get => position; 
-        set
-        {
-            position = value;       //value is a key word, it represent what you'll be changing
-            transform.position = value;
-        }
-    }     //3 ints tied together
+    public Vector3Int Position{get => position; set{position = value; transform.position = value;}}
+    //value is a key word, it represent what you'll be changing
+
+    //3 ints tied together
     [SerializeField]        //this is an attribute - specifically for position
     private Vector3Int position;     // will be referenced with the getter and setter
                                        // when you edit the property, it will transform the actually position of the unit
@@ -31,6 +26,8 @@ public class UnitControl : MonoBehaviour
     public const int SEA_LEVEL = 0;
     public const int SKY = 1;
     public const int UNDERWATER = -1;
+
+    public int Health = 3; // placeholder for each of the pieces health / how manys times a single piece can be hit by an attack
     
 
 
@@ -54,7 +51,7 @@ public class UnitControl : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        //Summon all of pieces to their respective starting positions
     }
 
     // Update is called once per frame
