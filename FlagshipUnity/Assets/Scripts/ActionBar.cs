@@ -23,7 +23,7 @@ public class ActionBar : MonoBehaviour
 
     public void AttackButton()
     {
-        
+        selectedpiece.InitiatePieceAttack(); 
     }
 
     public void OnSelectPiece(Chessman piece)

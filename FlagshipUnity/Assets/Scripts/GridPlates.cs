@@ -15,11 +15,16 @@ public class GridPlates : Singleton<GridPlates>
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Vector3Int temp = new Vector3Int(1,2,3);
-        
-        tilemap = GetComponent<Tilemap>();
-        tilemap.SetTile(temp,movePlate);
-        
+
+        for (int i = -4; i < 4; i++)
+        {
+            for (int j = -4; j < 4; j++)
+            {
+                Vector3Int temp = new Vector3Int(i, j, 0);
+                tilemap = GetComponent<Tilemap>();
+                tilemap.SetTile(temp, movePlate);
+            }
+        }
     }
     public void DrawPlates(PlateType platetype, IEnumerable<Vector3Int> positions)
     {

@@ -24,7 +24,10 @@ public class Chessman : MonoBehaviour
 
    
 
-
+    /// <summary>
+    /// Summons the sprites of the pieces to the board and sets their position according to the 
+    /// arrays from 'Game'
+    /// </summary>
     public void Activate()
     {
         //Get the game controller
@@ -50,7 +53,7 @@ public class Chessman : MonoBehaviour
             case "white_pawn": this.GetComponent<SpriteRenderer>().sprite = white_pawn; player = "white"; break;
         }
     }
-
+    
     public void SetCoords()
     {
         //Get the board value in order to convert to xy coords
@@ -91,7 +94,7 @@ public class Chessman : MonoBehaviour
 
     private void OnMouseUp()
     {
-        Debug.Log(name);
+        Debug.Log(name); // This displays what object you're clicking on
         if (!controller.GetComponent<Game>().IsGameOver() && controller.GetComponent<Game>().GetCurrentPlayer() == player)
         {
             
@@ -125,12 +128,12 @@ public class Chessman : MonoBehaviour
         }
     }
 
-    public void MoveButton()
-    {
-        GameObject moveButton = GameObject.FindGameObjectWithTag("MoveButton");
-        //Now that you have create a way to interact with the unity UI that is the button, you need to put it somewhere (thankfully, it can be at a static spot since
-        //It is a button), give it a name according to what piece you have just clicked, and give it a boolean if you clicked (this will come later)
-    }
+    //public void MoveButton()
+    //{
+    //    GameObject moveButton = GameObject.FindGameObjectWithTag("MoveButton");
+    //    //Now that you have create a way to interact with the unity UI that is the button, you need to put it somewhere (thankfully, it can be at a static spot since
+    //    //It is a button), give it a name according to what piece you have just clicked, and give it a boolean if you clicked (this will come later)
+    //}
 
     public void InitiatePieceMovement(){
         //want every chessman to reference the actionBar
@@ -187,6 +190,10 @@ public class Chessman : MonoBehaviour
                 DestroyMovePlates();
                 break;
         }
+    }
+    public void InitiatePieceAttack()
+    {
+
     }
     public void InitiatePieceAction()
     {
