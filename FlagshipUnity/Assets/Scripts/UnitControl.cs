@@ -52,6 +52,7 @@ public class UnitControl : MonoBehaviour
     void Start()
     {
         //Summon all of pieces to their respective starting positions
+        
     }
 
     // Update is called once per frame
