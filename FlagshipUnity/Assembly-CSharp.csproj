@@ -62,12 +62,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\Singleton.cs" />
-    <Compile Include="Assets\Scripts\Game.cs" />
     <Compile Include="Assets\Scripts\BoardMask.cs" />
     <Compile Include="Assets\Scripts\ActionBar.cs" />
     <Compile Include="Assets\Scripts\UnitControl.cs" />
-    <Compile Include="Assets\Scripts\Chessman.cs" />
-    <Compile Include="Assets\Scripts\MovePlate.cs" />
     <Compile Include="Assets\Scripts\GridPlates.cs" />
     <Compile Include="Assets\Scripts\GameManager.cs" />
     <Compile Include="Assets\Scripts\PlayerState.cs" />

@@ -3,28 +3,29 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.Collections.Generic;
 
-
+/// <summary>
+/// Displays the boxes/ tiles that are interacted with in the game
+/// </summary>
 public class GridPlates : Singleton<GridPlates>
 {
-    private Tilemap tilemap; // this is a field
-    [SerializeField] private TileBase movePlate;
+    private Tilemap tilemap; // this is a field - a declaration of where an object can be stored
+    //int x = 5     the 5 is the object, the x is the field storing said object
+    [SerializeField] private TileBase movePlate; 
     [SerializeField] private TileBase attackPlate;
+
+    Camera cam;
+
     public enum PlateType {MOVE, ATTACK };
+
+
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        cam = Camera.main;
+        tilemap = GetComponent<Tilemap>();
 
-        for (int i = -4; i < 4; i++)
-        {
-            for (int j = -4; j < 4; j++)
-            {
-                Vector3Int temp = new Vector3Int(i, j, 0);
-                tilemap = GetComponent<Tilemap>();
-                tilemap.SetTile(temp, movePlate);
-            }
-        }
     }
     public void DrawPlates(PlateType platetype, IEnumerable<Vector3Int> positions)
     {
@@ -41,6 +42,24 @@ public class GridPlates : Singleton<GridPlates>
         PlateType.ATTACK => attackPlate,
         _ => throw new System.NotImplementedException()
     };
+
+    public void OnMouseUp()
+    {
+        //SetPositionOfBoat(this);
+
+       Vector3 mouseWorldPosition =cam.ScreenToWorldPoint(Input.mousePosition);
+       Vector3Int cellPosition = tilemap.WorldToCell(mouseWorldPosition);        //Grabbing the position of your mouse, and converting it to the cells on the grid
+       //Debug.Log(var);
+
+        //if move plate on the place you click
+        if (tilemap.GetTile(cellPosition) == movePlate)
+        {
+            //Call the unit to move to cellPosition
+            ActionBar.Instance.SelectedUnit.MoveToPosition(cellPosition);
+        }
+        // do action
+
+    }
 
     // Update is called once per frame
     void Update()

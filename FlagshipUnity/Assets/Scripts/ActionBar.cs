@@ -1,37 +1,36 @@
 using UnityEngine;
 
-public class ActionBar : MonoBehaviour
+public class ActionBar : Singleton<ActionBar>
 {
     //Singleton = one instance of actionBar class
+    //^^ the class only has one instance - could have static stuff that points to that one instance
     //Purpose: Display health of a piece you've clicked on and show the actions that piece can take : moving and attacking/ sending missile
     //
-    public static ActionBar Instance { get; private set; }
-    public GameObject buttonPanel;      //
-    private Chessman selectedpiece;
+    public GameObject buttonPanel;      
+    private UnitControl selectedUnit;   //field
+    public UnitControl SelectedUnit => selectedUnit; //property - has get permissions only
 
-    void Start()
-    {
-        Instance = this;
-        
-    }
+  
 
     public void MoveButton()
     {
-        selectedpiece.InitiatePieceMovement();
+        selectedUnit.InitiatePieceMovement();
 
     }
 
     public void AttackButton()
     {
-        selectedpiece.InitiatePieceAttack(); 
+        selectedUnit.InitiatePieceAttack(); 
     }
 
-    public void OnSelectPiece(Chessman piece)
+    /// <summary>
+    /// Shows the the actions from the actionBar for that specific piece
+    /// </summary>
+    /// <param name="piece"></param>
+    public void OnSelectUnit(UnitControl unit)
     {
-        //public reference to GameObject - specifically to the buttons
-        //Make button Panel visible
         buttonPanel.SetActive(true);
-        selectedpiece = piece;
+        selectedUnit = unit;
     }
 
     public void OnDeselectPiece()

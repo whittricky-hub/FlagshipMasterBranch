@@ -45,13 +45,39 @@ public class UnitControl : MonoBehaviour
 
     private void OnMouseUp()
     {
-        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, moveablePositions);
+
+
+        ActionBar.Instance.OnSelectUnit(this);  // Selecting the unit you've clicked on
+
+        Debug.Log(name);
         
     }
+
+    public void InitiatePieceMovement()
+    {
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, moveablePositions);
+
+    }
+
+    public void MoveToPosition(Vector3Int pos)
+    {
+        //Can do animations and or sounds effects HERE 
+        Position = pos;
+        
+    }
+
+    public void InitiatePieceAttack()
+    {
+        //GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackablePositions);
+
+    }
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         //Summon all of pieces to their respective starting positions
+
         
     }
 
