@@ -12,6 +12,8 @@ public class UnitControl : MonoBehaviour
     private PlayerState owner;
 
     public BoardMask moveablePositions;
+    public BoardMask attackablePositions;
+
     public Vector3Int Position{get => position; set{position = value; transform.position = value;}}
     //value is a key word, it represent what you'll be changing
 
@@ -28,7 +30,7 @@ public class UnitControl : MonoBehaviour
     public const int UNDERWATER = -1;
 
     public int Health = 3; // placeholder for each of the pieces health / how manys times a single piece can be hit by an attack
-    
+    //public Vector3Int starting_position = 
 
 
 
@@ -46,10 +48,10 @@ public class UnitControl : MonoBehaviour
     private void OnMouseUp()
     {
 
-
+        Debug.Log(name); // isn't happening until I change something in unity, such as position?
         ActionBar.Instance.OnSelectUnit(this);  // Selecting the unit you've clicked on
 
-        Debug.Log(name);
+        
         
     }
 
@@ -68,8 +70,14 @@ public class UnitControl : MonoBehaviour
 
     public void InitiatePieceAttack()
     {
-        //GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackablePositions);
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackablePositions);
 
+    }
+
+    public void AttackSelectedPosition(Vector3Int pos)
+    {
+        if (pos == Position)   //any instance of a unit is at pos and isn't owned by the current player)
+            this.Health -= 1;
     }
 
 
@@ -77,7 +85,7 @@ public class UnitControl : MonoBehaviour
     void Start()
     {
         //Summon all of pieces to their respective starting positions
-
+        this.MoveToPosition(Position);
         
     }
 

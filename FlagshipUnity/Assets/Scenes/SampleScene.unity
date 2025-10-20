@@ -842,7 +842,11 @@ MonoBehaviour:
     rows: 7
     cols: 7
     values: 00000000000000000000000000000000000100000000000101010000000000010000000000000000000000000000000000
-  position: {x: -5, y: 2, z: 0}
+  attackablePositions:
+    rows: 5
+    cols: 5
+    values: 00000000000000010000000101010000000100000000000000
+  position: {x: -1, y: -3, z: 0}
   Health: 3
 --- !u!4 &1027955874
 Transform:
@@ -853,7 +857,7 @@ Transform:
   m_GameObject: {fileID: 1027955872}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5, y: 2, z: 0}
+  m_LocalPosition: {x: -1, y: -3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

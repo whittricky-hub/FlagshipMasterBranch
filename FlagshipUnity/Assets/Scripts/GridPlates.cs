@@ -56,8 +56,20 @@ public class GridPlates : Singleton<GridPlates>
         {
             //Call the unit to move to cellPosition
             ActionBar.Instance.SelectedUnit.MoveToPosition(cellPosition);
+            //Afterwards, delete the plates created
+            tilemap.ClearAllTiles();
+
         }
-        // do action
+        if (tilemap.GetTile(cellPosition) == attackPlate)
+        {
+            ActionBar.Instance.SelectedUnit.AttackSelectedPosition(cellPosition);
+
+            //Afterwards, delete the plates created
+            tilemap.ClearAllTiles();
+        }
+
+
+
 
     }
 
