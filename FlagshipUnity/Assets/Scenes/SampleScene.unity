@@ -839,13 +839,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitControl
   moveablePositions:
-    rows: 7
-    cols: 7
-    values: 00000000000000000000000000000000000100000000000101010000000000010000000000000000000000000000000000
+    rows: 3
+    cols: 3
+    values: 000100010101000100
   attackablePositions:
-    rows: 5
-    cols: 5
-    values: 00000000000000010000000101010000000100000000000000
+    rows: 3
+    cols: 3
+    values: 000100010101000100
   position: {x: -1, y: -3, z: 0}
   Health: 3
 --- !u!4 &1027955874

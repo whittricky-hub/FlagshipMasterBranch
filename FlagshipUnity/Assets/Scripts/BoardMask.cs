@@ -2,38 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
-
-//[System.Serializable] // allows this to be edited in unity
-
-//public class BoardMask      //Making a mask / aka a grid with binary values of the grid squares
-//{
-//    public int rows = 4;
-//    public int columns = 4;
-//    public bool[] boolGrid;
-
-
-//    public bool Get(int x, int y)
-//    {
-//        return boolGrid[x * rows + y];  //
-
-//    }
-//    public void Set(int x, int y, bool value)
-//    {
-//         boolGrid[x * rows + y] = value;  // the math is to figure out the specifica index in the emulated grid
-
-//    }
-//    public void Init()
-//    {
-//        if(boolGrid == null || boolGrid.Length!= rows*columns) // if the 2d grid doesn't match the 2d grid, it's time to re-initialize
-//        {
-//            boolGrid = new bool[rows*columns];
-//        }
-//    }
-///--------------------------------
-///using UnityEngine;
-
-
-
 /// <summary>
 /// This is all to make it so that in unity, as part of the unit control component,
 /// I can quickly mark when a unit will be allowed to move

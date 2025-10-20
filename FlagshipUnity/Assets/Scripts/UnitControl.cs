@@ -10,6 +10,8 @@ public class UnitControl : MonoBehaviour
 {
 
     private PlayerState owner;
+    Camera cam;
+
 
     public BoardMask moveablePositions;
     public BoardMask attackablePositions;
@@ -30,7 +32,6 @@ public class UnitControl : MonoBehaviour
     public const int UNDERWATER = -1;
 
     public int Health = 3; // placeholder for each of the pieces health / how manys times a single piece can be hit by an attack
-    //public Vector3Int starting_position = 
 
 
 
@@ -48,7 +49,7 @@ public class UnitControl : MonoBehaviour
     private void OnMouseUp()
     {
 
-        Debug.Log(name); // isn't happening until I change something in unity, such as position?
+        //Debug.Log(name); // isn't happening until I change something in unity, such as position?
         ActionBar.Instance.OnSelectUnit(this);  // Selecting the unit you've clicked on
 
         
@@ -57,7 +58,7 @@ public class UnitControl : MonoBehaviour
 
     public void InitiatePieceMovement()
     {
-        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, moveablePositions);
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, moveablePositions); // TODO Change 'moveablePositions' to not be one static location - change to where the unit already is
 
     }
 
@@ -70,13 +71,13 @@ public class UnitControl : MonoBehaviour
 
     public void InitiatePieceAttack()
     {
-        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackablePositions);
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackablePositions); // TODO Change 'attackablePositions' to react to where you click on the grid - then confirm after
 
     }
 
     public void AttackSelectedPosition(Vector3Int pos)
     {
-        if (pos == Position)   //any instance of a unit is at pos and isn't owned by the current player)
+        if (/*this.owner != owner**/ pos == Position)   //any instance of a unit is at pos and isn't owned by the current player)
             this.Health -= 1;
     }
 
@@ -85,13 +86,15 @@ public class UnitControl : MonoBehaviour
     void Start()
     {
         //Summon all of pieces to their respective starting positions
-        this.MoveToPosition(Position);
-        
+        cam = Camera.main;
+
+
     }
 
     // Update is called once per frame
     void Update()
     {
+        
         
     }
 }

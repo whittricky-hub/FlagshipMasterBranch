@@ -55,7 +55,7 @@ public class GridPlates : Singleton<GridPlates>
         if (tilemap.GetTile(cellPosition) == movePlate)
         {
             //Call the unit to move to cellPosition
-            ActionBar.Instance.SelectedUnit.MoveToPosition(cellPosition);
+            ActionBar.Instance.SelectedUnit.MoveToPosition(cellPosition);   //TODO There seems to be a bug in which if where you click has the move/ attack plate and the hitbox for the unit overlap, if will ignore the move// attack plate input/ click
             //Afterwards, delete the plates created
             tilemap.ClearAllTiles();
 
@@ -63,7 +63,7 @@ public class GridPlates : Singleton<GridPlates>
         if (tilemap.GetTile(cellPosition) == attackPlate)
         {
             ActionBar.Instance.SelectedUnit.AttackSelectedPosition(cellPosition);
-
+            
             //Afterwards, delete the plates created
             tilemap.ClearAllTiles();
         }
