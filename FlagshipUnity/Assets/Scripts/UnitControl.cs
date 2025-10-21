@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -12,12 +13,26 @@ public class UnitControl : MonoBehaviour
     private PlayerState owner;
     Camera cam;
 
+    public static bool interactionLocked = false; 
+
+
 
     public BoardMask moveablePositions;
     public BoardMask attackablePositions;
 
-    public Vector3Int Position{get => position; set{position = value; transform.position = value;}}
+    public Vector3Int Position{get => position; set{position = value; transform.position = value;/*transform.position = GridPlates.Instance.GetWorldCenterFromCell(value); */ } }
     //value is a key word, it represent what you'll be changing
+
+//    public Vector3Int Position
+//{
+//    get => position;
+//    set
+//    {
+//        position = value;
+//        // Convert the grid cell center to world space
+//        transform.position = GridPlates.Instance.GetWorldCenterFromCell(value);
+//    }
+//}
 
     //3 ints tied together
     [SerializeField]        //this is an attribute - specifically for position
@@ -35,13 +50,13 @@ public class UnitControl : MonoBehaviour
 
 
 
-    private void OnValidate()
+    private void OnValidate() // TODO Figure out how to have multiple units and not have everything break - probably need to fix the hitboxes spawning correctly
     {
-        Position=position;      //unity can only access fields, not processes
+        //Position= position;      //unity can only access fields, not processes
         //^^ if in unity position is changed, Position will update with it
         if (moveablePositions != null)
         {
-            //moveablePositions.Init();
+            //moveablePositions.Set(0, 0, true);
         }
     }
 
@@ -49,7 +64,10 @@ public class UnitControl : MonoBehaviour
     private void OnMouseUp()
     {
 
-        //Debug.Log(name); // isn't happening until I change something in unity, such as position?
+        if (interactionLocked)
+            return; // ignore clicks while in movement/attack selection mode
+
+        Debug.Log(name); // isn't happening until I change something in unity, such as position?
         ActionBar.Instance.OnSelectUnit(this);  // Selecting the unit you've clicked on
 
         
@@ -58,11 +76,20 @@ public class UnitControl : MonoBehaviour
 
     public void InitiatePieceMovement()
     {
-        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, moveablePositions); // TODO Change 'moveablePositions' to not be one static location - change to where the unit already is
+        interactionLocked = true;
+        //GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, moveablePositions); // TODO Change 'moveablePositions' to not be one static location - change to where the unit already is
 
+        var positions = new List<Vector3Int>();
+        Vector3Int current = Position;
+        positions.Add(current + new Vector3Int(1, 0, 0));
+        positions.Add(current + new Vector3Int(-1, 0, 0));
+        positions.Add(current + new Vector3Int(0, 1, 0));
+        positions.Add(current + new Vector3Int(0, -1, 0));
+
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, positions);
     }
 
-    public void MoveToPosition(Vector3Int pos)
+    public void MoveToPosition(Vector3Int pos) //TODO Fix the sprite and hitbox not being on a tile but on the inbetweens
     {
         //Can do animations and or sounds effects HERE 
         Position = pos;
@@ -71,24 +98,37 @@ public class UnitControl : MonoBehaviour
 
     public void InitiatePieceAttack()
     {
+        interactionLocked = true;
         GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackablePositions); // TODO Change 'attackablePositions' to react to where you click on the grid - then confirm after
 
     }
 
     public void AttackSelectedPosition(Vector3Int pos)
     {
-        if (/*this.owner != owner**/ pos == Position)   //any instance of a unit is at pos and isn't owned by the current player)
+        if (pos == Position /* && this.owner != owner*/)   //any instance of a unit is at pos and isn't owned by the current player)
             this.Health -= 1;
     }
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Start() //TODO Fix unit's hitboxes not being aligned at the start of the game - so you don't have to touch unitys UI for some reason/ for the game to update from outside the game
     {
         //Summon all of pieces to their respective starting positions
         cam = Camera.main;
+        GridPlates.Instance.UnitSelected += UnitSelect; // this is an event that all units will be subsscribed to
 
+        Position = position;
 
+    }
+
+    private void UnitSelect() // TODO Fill this out so that you dont always have the unit's hitboxes on
+    {
+        //disable box collider for all units until an attack or move has taken place - then call UnitDeselect
+    }
+
+    private void UnitDeselect()
+    {
+        
     }
 
     // Update is called once per frame

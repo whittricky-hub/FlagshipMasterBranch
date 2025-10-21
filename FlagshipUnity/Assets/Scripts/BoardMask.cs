@@ -4,7 +4,7 @@ using UnityEditor;
 using UnityEngine;
 /// <summary>
 /// This is all to make it so that in unity, as part of the unit control component,
-/// I can quickly mark when a unit will be allowed to move
+/// I can quickly mark where a unit will be allowed to move
 /// </summary>
 [System.Serializable]
 public class BoardMask : IEnumerable<Vector3Int>        // board mask is a colelction of points we can go to

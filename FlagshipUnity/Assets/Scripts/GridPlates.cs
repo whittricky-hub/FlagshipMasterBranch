@@ -17,7 +17,7 @@ public class GridPlates : Singleton<GridPlates>
 
     public enum PlateType {MOVE, ATTACK };
 
-
+    public event System.Action UnitSelected;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -27,7 +27,17 @@ public class GridPlates : Singleton<GridPlates>
         tilemap = GetComponent<Tilemap>();
 
     }
-    public void DrawPlates(PlateType platetype, IEnumerable<Vector3Int> positions)
+
+    private void GridPlates_UnitSelected()
+    {
+        throw new System.NotImplementedException();
+    }
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="platetype"></param>
+    /// <param name="positions"></param>
+    public void DrawPlates(PlateType platetype, IEnumerable<Vector3Int> positions) //TODO Change the drawing position from being at 0,0 to where-ever you click
     {
         tilemap.ClearAllTiles();
         foreach (Vector3Int position in positions)
@@ -43,6 +53,11 @@ public class GridPlates : Singleton<GridPlates>
         _ => throw new System.NotImplementedException()
     };
 
+    public Vector3 GetWorldCenterFromCell(Vector3Int cell)
+    {
+        return tilemap.GetCellCenterWorld(cell);
+    }
+
     public void OnMouseUp()
     {
         //SetPositionOfBoat(this);
@@ -55,20 +70,22 @@ public class GridPlates : Singleton<GridPlates>
         if (tilemap.GetTile(cellPosition) == movePlate)
         {
             //Call the unit to move to cellPosition
-            ActionBar.Instance.SelectedUnit.MoveToPosition(cellPosition);   //TODO There seems to be a bug in which if where you click has the move/ attack plate and the hitbox for the unit overlap, if will ignore the move// attack plate input/ click
+            ActionBar.Instance.SelectedUnit.MoveToPosition(cellPosition);    
             //Afterwards, delete the plates created
             tilemap.ClearAllTiles();
+            UnitControl.interactionLocked = false;
 
         }
         if (tilemap.GetTile(cellPosition) == attackPlate)
         {
+             
             ActionBar.Instance.SelectedUnit.AttackSelectedPosition(cellPosition);
             
             //Afterwards, delete the plates created
             tilemap.ClearAllTiles();
+            UnitControl.interactionLocked = false;
+
         }
-
-
 
 
     }
