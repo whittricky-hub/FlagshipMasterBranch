@@ -127,6 +127,13 @@ public class UnitControl : MonoBehaviour
 
         Position = position;
 
+        var collider = GetComponent<Collider2D>();
+        if (collider != null)
+        {
+            collider.enabled = false;
+            collider.enabled = true;
+        }
+
     }
 
     private void UnitSelect() // TODO Fill this out so that you dont always have the unit's hitboxes on
