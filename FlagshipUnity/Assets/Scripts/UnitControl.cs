@@ -20,7 +20,7 @@ public class UnitControl : MonoBehaviour
     public BoardMask moveablePositions;
     public BoardMask attackablePositions;
 
-    public Vector3Int Position{get => position; set{position = value; transform.position = value;/*transform.position = GridPlates.Instance.GetWorldCenterFromCell(value); */ } }
+    public Vector3Int Position{get => position; set{position = value; transform.position = value; /*transform.position = GridPlates.Instance.GetWorldCenterFromCell(value); */} }
     //value is a key word, it represent what you'll be changing
 
 //    public Vector3Int Position
@@ -79,14 +79,13 @@ public class UnitControl : MonoBehaviour
         interactionLocked = true;
         //GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, moveablePositions); // TODO Change 'moveablePositions' to not be one static location - change to where the unit already is
 
-        var positions = new List<Vector3Int>();
-        Vector3Int current = Position;
-        positions.Add(current + new Vector3Int(1, 0, 0));
-        positions.Add(current + new Vector3Int(-1, 0, 0));
-        positions.Add(current + new Vector3Int(0, 1, 0));
-        positions.Add(current + new Vector3Int(0, -1, 0));
+        var movePositions = new List<Vector3Int>();
+        movePositions.Add(Position + new Vector3Int(1, 0, 0));
+        movePositions.Add(Position + new Vector3Int(-1, 0, 0));
+        movePositions.Add(Position + new Vector3Int(0, 1, 0));
+        movePositions.Add(Position + new Vector3Int(0, -1, 0));
 
-        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, positions);
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, movePositions);
     }
 
     public void MoveToPosition(Vector3Int pos) //TODO Fix the sprite and hitbox not being on a tile but on the inbetweens
@@ -99,7 +98,16 @@ public class UnitControl : MonoBehaviour
     public void InitiatePieceAttack()
     {
         interactionLocked = true;
-        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackablePositions); // TODO Change 'attackablePositions' to react to where you click on the grid - then confirm after
+
+        var attackPositions = new List<Vector3Int>();
+        attackPositions.Add(Position + new Vector3Int(0, 0, 0));
+        attackPositions.Add(Position + new Vector3Int(1, 0, 0));
+        attackPositions.Add(Position + new Vector3Int(-1, 0, 0));
+        attackPositions.Add(Position + new Vector3Int(0, 1, 0));
+        attackPositions.Add(Position + new Vector3Int(0, -1, 0));
+
+
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackPositions); // TODO Change 'attackablePositions' to react to where you click on the grid - then confirm after
 
     }
 

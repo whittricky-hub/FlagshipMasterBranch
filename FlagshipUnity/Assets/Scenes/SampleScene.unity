@@ -845,7 +845,7 @@ MonoBehaviour:
   attackablePositions:
     rows: 3
     cols: 3
-    values: 000100010101000100
+    values: 010001000000010001
   position: {x: -1, y: -3, z: 0}
   Health: 3
 --- !u!4 &1027955874
