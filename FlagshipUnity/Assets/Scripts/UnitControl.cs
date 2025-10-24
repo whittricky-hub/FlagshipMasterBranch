@@ -50,7 +50,7 @@ public class UnitControl : MonoBehaviour
 
 
 
-    private void OnValidate() // TODO Figure out how to have multiple units and not have everything break - probably need to fix the hitboxes spawning correctly
+    private void OnValidate() // TODO A3 Figure out how to have multiple units and not have everything break
     {
         //Position= position;      //unity can only access fields, not processes
         //^^ if in unity position is changed, Position will update with it
@@ -88,7 +88,7 @@ public class UnitControl : MonoBehaviour
         GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, movePositions);
     }
 
-    public void MoveToPosition(Vector3Int pos) //TODO Fix the sprite and hitbox not being on a tile but on the inbetweens
+    public void MoveToPosition(Vector3Int pos) //TODO A2 Fix the sprite and hitbox not being on a tile but on the inbetweens - after fixing 
     {
         //Can do animations and or sounds effects HERE 
         Position = pos;
@@ -107,7 +107,7 @@ public class UnitControl : MonoBehaviour
         attackPositions.Add(Position + new Vector3Int(0, -1, 0));
 
 
-        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackPositions); // TODO Change 'attackablePositions' to react to where you click on the grid - then confirm after
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackPositions); // TODO B1 Change 'attackablePositions' to react to where you click on the grid - then confirm after
 
     }
 
@@ -119,7 +119,7 @@ public class UnitControl : MonoBehaviour
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start() //TODO Fix unit's hitboxes not being aligned at the start of the game - so you don't have to touch unitys UI for some reason/ for the game to update from outside the game
+    void Start() 
     {
         //Summon all of pieces to their respective starting positions
         cam = Camera.main;
@@ -136,7 +136,7 @@ public class UnitControl : MonoBehaviour
 
     }
 
-    private void UnitSelect() // TODO Fill this out so that you dont always have the unit's hitboxes on
+    private void UnitSelect() // TODO A1 Fill this out so that you dont always have the unit's hitboxes on
     {
         //disable box collider for all units until an attack or move has taken place - then call UnitDeselect
     }

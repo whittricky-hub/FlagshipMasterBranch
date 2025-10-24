@@ -37,7 +37,7 @@ public class GridPlates : Singleton<GridPlates>
     /// </summary>
     /// <param name="platetype"></param>
     /// <param name="positions"></param>
-    public void DrawPlates(PlateType platetype, IEnumerable<Vector3Int> positions) //TODO Change the drawing position from being at 0,0 to where-ever you click
+    public void DrawPlates(PlateType platetype, IEnumerable<Vector3Int> positions) 
     {
         tilemap.ClearAllTiles();
         foreach (Vector3Int position in positions)
