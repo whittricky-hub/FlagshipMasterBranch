@@ -79,7 +79,7 @@ public class GridPlates : Singleton<GridPlates>
         if (tilemap.GetTile(cellPosition) == attackPlate)
         {
              
-            ActionBar.Instance.SelectedUnit.AttackSelectedPosition(cellPosition);
+            ActionBar.Instance.SelectedUnit.AttackSelectedPosition(cellPosition); // TODO B2 Where you click on the grid would create a "+" symbol (Drawing and actually attacking) at that position
             
             //Afterwards, delete the plates created
             tilemap.ClearAllTiles();

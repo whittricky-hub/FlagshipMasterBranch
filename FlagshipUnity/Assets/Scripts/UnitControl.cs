@@ -20,19 +20,19 @@ public class UnitControl : MonoBehaviour
     public BoardMask moveablePositions;
     public BoardMask attackablePositions;
 
-    public Vector3Int Position{get => position; set{position = value; transform.position = value; /*transform.position = GridPlates.Instance.GetWorldCenterFromCell(value); */} }
+    public Vector3Int Position{get => position; set{position = value; transform.position = value; /*transform.position = GridPlates.Instance.GetWorldCenterFromCell(value); */} } //TODO A2 Fix the sprite and hitbox not being on a tile but on the inbetweens 
     //value is a key word, it represent what you'll be changing
 
-//    public Vector3Int Position
-//{
-//    get => position;
-//    set
-//    {
-//        position = value;
-//        // Convert the grid cell center to world space
-//        transform.position = GridPlates.Instance.GetWorldCenterFromCell(value);
-//    }
-//}
+    //    public Vector3Int Position
+    //{
+    //    get => position;
+    //    set
+    //    {
+    //        position = value;
+    //        // Convert the grid cell center to world space
+    //        transform.position = GridPlates.Instance.GetWorldCenterFromCell(value);
+    //    }
+    //}
 
     //3 ints tied together
     [SerializeField]        //this is an attribute - specifically for position
@@ -61,7 +61,7 @@ public class UnitControl : MonoBehaviour
     }
 
 
-    private void OnMouseUp()
+    private void OnMouseUp() //TODO C1: If you click on just the grid (aka not a unit or a move/ attack plates), cancel anthing you were once doing (That being remove the plates)
     {
 
         if (interactionLocked)
@@ -78,7 +78,7 @@ public class UnitControl : MonoBehaviour
     {
         interactionLocked = true;
         //GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, moveablePositions); // TODO Change 'moveablePositions' to not be one static location - change to where the unit already is
-
+        //TODO where my todos go
         var movePositions = new List<Vector3Int>();
         movePositions.Add(Position + new Vector3Int(1, 0, 0));
         movePositions.Add(Position + new Vector3Int(-1, 0, 0));
@@ -88,7 +88,7 @@ public class UnitControl : MonoBehaviour
         GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, movePositions);
     }
 
-    public void MoveToPosition(Vector3Int pos) //TODO A2 Fix the sprite and hitbox not being on a tile but on the inbetweens - after fixing 
+    public void MoveToPosition(Vector3Int pos) 
     {
         //Can do animations and or sounds effects HERE 
         Position = pos;
@@ -107,7 +107,7 @@ public class UnitControl : MonoBehaviour
         attackPositions.Add(Position + new Vector3Int(0, -1, 0));
 
 
-        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackPositions); // TODO B1 Change 'attackablePositions' to react to where you click on the grid - then confirm after
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackPositions); // TODO B1: Change 'attackablePositions' to react to where you click on the grid
 
     }
 
