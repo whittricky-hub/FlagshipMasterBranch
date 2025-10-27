@@ -1,4 +1,8 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 /// <summary>
 /// This will be the manager of global events surrounding the game of Flagship, including 
@@ -14,9 +18,13 @@ public class GameManager : Singleton<GameManager>       //this end part makes th
 
     //turns - always 2 players, but the players may take multiple actions during one turn
 
+    //Select is getting a list of every unit for every player - select many merges them all together into one list
+    public IEnumerable<UnitControl> AllLivingUnits=>players.Select(p=>p.aliveUnits).SelectMany(u=>u);
+
     public PlayerState[] players;
 
-    int activePlayerIndex = 0;      //Number ot track what player is active
+    int activePlayerIndex = 0;      //Number to track what player is active
+    
     public PlayerState ActivePlayer => players[activePlayerIndex]; //implements the get function - lambda expression
 
     public void ProgressTurn()
@@ -26,7 +34,20 @@ public class GameManager : Singleton<GameManager>       //this end part makes th
             activePlayerIndex = 0;          //works the same way as before, but allows future changes
     }
 
+    public void StartGame()
+    {
+        for (int i = 0; i < players.Length; i++) // TODO E1: When you get teams - loop through every player and there alive units. Assign the team through unitControl
+        {
+            PlayerState player = players[i];
+            foreach (var unit in player.aliveUnits)
+            {
+                //looping through all units - get the
+                unit.Team = i; 
+            }
 
+            //for each player, assign each player controls (and units)
+        }
+    }
 
 
 }

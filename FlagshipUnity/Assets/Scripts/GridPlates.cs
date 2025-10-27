@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.Collections.Generic;
+using System.Linq;
 
 /// <summary>
 /// Displays the boxes/ tiles that are interacted with in the game
@@ -18,6 +19,8 @@ public class GridPlates : Singleton<GridPlates>
     public enum PlateType {MOVE, ATTACK };
 
     public event System.Action UnitSelected;
+    public event System.Action UnitDeselected;
+
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -31,7 +34,10 @@ public class GridPlates : Singleton<GridPlates>
     private void GridPlates_UnitSelected()
     {
         throw new System.NotImplementedException();
+
     }
+
+
     /// <summary>
     /// 
     /// </summary>
@@ -40,8 +46,23 @@ public class GridPlates : Singleton<GridPlates>
     public void DrawPlates(PlateType platetype, IEnumerable<Vector3Int> positions) 
     {
         tilemap.ClearAllTiles();
+        UnitSelected.Invoke(); // When gridPlates and spawned, disable the colliders for the units
+
+        
+
         foreach (Vector3Int position in positions)
         {
+
+            var unitsToCompare = platetype == PlateType.ATTACK ? GameManager.Instance.ActivePlayer.aliveUnits : GameManager.Instance.AllLivingUnits; // If attacking, checking/ exclude you units, if not, continue as normal
+            //A unit on a tile about to drawn on is from a differnt team AND the tile about to be drawn is an attack tile, draw anyway
+            //if platetype == attack, go ahead and draw - but don't hurt your own units
+                // can attack empty tiles
+
+
+            if (unitsToCompare.Select(u => u.Position).Contains(position) /*check if unit selected is on opposite team*/) 
+            {
+                continue;
+            }
             tilemap.SetTile(position,PlateMap(platetype));
         }
     }
@@ -87,6 +108,8 @@ public class GridPlates : Singleton<GridPlates>
 
         }
 
+        UnitDeselected.Invoke();
+        tilemap.ClearAllTiles();
 
     }
 

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 /// <summary>
@@ -13,14 +14,16 @@ public class UnitControl : MonoBehaviour
     private PlayerState owner;
     Camera cam;
 
-    public static bool interactionLocked = false; 
+    public static bool interactionLocked = false;
 
+    new Collider2D collider;
 
 
     public BoardMask moveablePositions;
     public BoardMask attackablePositions;
+    //attackExplosionTiles
 
-    public Vector3Int Position{get => position; set{position = value; transform.position = value; /*transform.position = GridPlates.Instance.GetWorldCenterFromCell(value); */} } //TODO A2 Fix the sprite and hitbox not being on a tile but on the inbetweens 
+    public Vector3Int Position { get => position; set { position = value; transform.position = (Vector3)value+(Vector3)Vector2.one*.5f; } } // TODO A2 Fix the sprite and hitbox not being on a tile but on the inbetweens 
     //value is a key word, it represent what you'll be changing
 
     //    public Vector3Int Position
@@ -37,7 +40,8 @@ public class UnitControl : MonoBehaviour
     //3 ints tied together
     [SerializeField]        //this is an attribute - specifically for position
     private Vector3Int position;     // will be referenced with the getter and setter
-                                       // when you edit the property, it will transform the actually position of the unit
+                                     // when you edit the property, it will transform the actually position of the unit
+    public int Team { get; set; } // Captial for properties
 
     // layers: 0 for sea level/ boats, -1 for subs/ underwater, +1 for sky/ planes 
     // No magic numbers!! Make these^^ constants
@@ -52,11 +56,11 @@ public class UnitControl : MonoBehaviour
 
     private void OnValidate() // TODO A3 Figure out how to have multiple units and not have everything break
     {
-        //Position= position;      //unity can only access fields, not processes
+        Position = position;      //unity can only access fields, not processes
         //^^ if in unity position is changed, Position will update with it
         if (moveablePositions != null)
         {
-            //moveablePositions.Set(0, 0, true);
+            moveablePositions.Set(0, 0, true);
         }
     }
 
@@ -70,86 +74,87 @@ public class UnitControl : MonoBehaviour
         Debug.Log(name); // isn't happening until I change something in unity, such as position?
         ActionBar.Instance.OnSelectUnit(this);  // Selecting the unit you've clicked on
 
-        
-        
+
+
     }
 
     public void InitiatePieceMovement()
     {
-        interactionLocked = true;
-        //GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, moveablePositions); // TODO Change 'moveablePositions' to not be one static location - change to where the unit already is
-        //TODO where my todos go
-        var movePositions = new List<Vector3Int>();
-        movePositions.Add(Position + new Vector3Int(1, 0, 0));
-        movePositions.Add(Position + new Vector3Int(-1, 0, 0));
-        movePositions.Add(Position + new Vector3Int(0, 1, 0));
-        movePositions.Add(Position + new Vector3Int(0, -1, 0));
-
-        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, movePositions);
+        OnAUnitSelected();
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, moveablePositions.CenterPosition(Position)); // TODO Change 'moveablePositions' to not be one static location - change to where the unit already is
+        
     }
 
-    public void MoveToPosition(Vector3Int pos) 
+    public void MoveToPosition(Vector3Int pos)
     {
         //Can do animations and or sounds effects HERE 
         Position = pos;
-        
+
     }
 
     public void InitiatePieceAttack()
     {
-        interactionLocked = true;
 
-        var attackPositions = new List<Vector3Int>();
-        attackPositions.Add(Position + new Vector3Int(0, 0, 0));
-        attackPositions.Add(Position + new Vector3Int(1, 0, 0));
-        attackPositions.Add(Position + new Vector3Int(-1, 0, 0));
-        attackPositions.Add(Position + new Vector3Int(0, 1, 0));
-        attackPositions.Add(Position + new Vector3Int(0, -1, 0));
+        OnAUnitSelected();
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackablePositions.CenterPosition(Position)); // TODO Change 'moveablePositions' to not be one static location - change to where the unit already is
 
-
-        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackPositions); // TODO B1: Change 'attackablePositions' to react to where you click on the grid
-
+       
     }
 
-    public void AttackSelectedPosition(Vector3Int pos)
+    public void AttackSelectedPosition(Vector3Int attackPos)
     {
-        if (pos == Position /* && this.owner != owner*/)   //any instance of a unit is at pos and isn't owned by the current player)
-            this.Health -= 1;
+        foreach(var livingUnit in GameManager.Instance.AllLivingUnits){
+            if(livingUnit.Position == attackPos)
+                livingUnit.Health -= 1;
+        }
+            
     }
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start() 
+    void Start()
     {
-        //Summon all of pieces to their respective starting positions
+        //TODO D1: Summon all of pieces to their respective starting positions - including z
+        //TODO D2: Make it so that multiple pieces can only share a tile if their have different z positions
         cam = Camera.main;
-        GridPlates.Instance.UnitSelected += UnitSelect; // this is an event that all units will be subsscribed to
+
+        GridPlates.Instance.UnitSelected += OnAUnitSelected; // this is an event that all units will be subscribed to
+        GridPlates.Instance.UnitDeselected += OnAUnitDeselected;
 
         Position = position;
 
-        var collider = GetComponent<Collider2D>();
+        collider = GetComponent<Collider2D>();
         if (collider != null)
         {
             collider.enabled = false;
             collider.enabled = true;
         }
 
+        
+
     }
 
-    private void UnitSelect() // TODO A1 Fill this out so that you dont always have the unit's hitboxes on
+
+
+    private void OnAUnitSelected() // TODO A1 Fill this out so that you dont always have the unit's hitboxes on
     {
         //disable box collider for all units until an attack or move has taken place - then call UnitDeselect
+        interactionLocked = true;
+        collider.enabled = false;
+        
+        
     }
 
-    private void UnitDeselect()
+    public void OnAUnitDeselected()
     {
-        
+        interactionLocked = false;
+        collider.enabled = true;
     }
 
     // Update is called once per frame
     void Update()
     {
-        
-        
+
+
     }
 }

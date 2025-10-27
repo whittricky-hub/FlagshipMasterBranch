@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 /// <summary>
@@ -49,6 +50,19 @@ public class BoardMask : IEnumerable<Vector3Int>        // board mask is a colel
                 }
             }
         }
+    }
+
+    public IEnumerable<Vector3Int> CenterPosition(Vector3Int center, IEnumerable<Vector3Int> originalPos)
+    {
+
+        return originalPos.Select(p=>p+center-new Vector3Int(cols,rows)/2);
+
+    }
+
+    
+    public IEnumerable<Vector3Int> CenterPosition(Vector3Int center)
+    {
+        return CenterPosition(center, this);
     }
 
     public void Set(int r, int c, bool v) => values[r * cols + c] = v;
