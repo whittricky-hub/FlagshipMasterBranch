@@ -22,8 +22,12 @@ public class UnitControl : MonoBehaviour
     public BoardMask moveablePositions;
     public BoardMask attackablePositions;
     //attackExplosionTiles
-
-    public Vector3Int Position { get => position; set { position = value; transform.position = (Vector3)value+(Vector3)Vector2.one*.5f; } } // TODO A2 Fix the sprite and hitbox not being on a tile but on the inbetweens 
+    //TODO: B1 Top Left Movement Square -  Fix it so that it doesn't always force the top left movement square to be on
+    //TODO: D1 Fire Emblem Movement - Implement movement so that you need a clear path to your choosen position
+    //TODO: D2a Boey Placing - Ships can place boeys
+    //TODO: D2b Terrain obstacles - The Grid spawns with however many boeys that are pieces that cannot be moved by either player/ team
+    //TODO SideIdea Subs Anchor Hook - Subs can choose to latch onto a ship above it, forcing both it and the ship to be locked out of movement
+    public Vector3Int Position { get => position; set { position = value; transform.position = (Vector3)value+(Vector3)Vector2.one*.5f; } } 
     //value is a key word, it represent what you'll be changing
 
     //    public Vector3Int Position
@@ -54,7 +58,7 @@ public class UnitControl : MonoBehaviour
 
 
 
-    private void OnValidate() // TODO A3 Figure out how to have multiple units and not have everything break
+    private void OnValidate()
     {
         Position = position;      //unity can only access fields, not processes
         //^^ if in unity position is changed, Position will update with it
@@ -65,7 +69,7 @@ public class UnitControl : MonoBehaviour
     }
 
 
-    private void OnMouseUp() //TODO C1: If you click on just the grid (aka not a unit or a move/ attack plates), cancel anthing you were once doing (That being remove the plates)
+    private void OnMouseUp() 
     {
 
         if (interactionLocked)
@@ -81,7 +85,7 @@ public class UnitControl : MonoBehaviour
     public void InitiatePieceMovement()
     {
         OnAUnitSelected();
-        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, moveablePositions.CenterPosition(Position)); // TODO Change 'moveablePositions' to not be one static location - change to where the unit already is
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, moveablePositions.CenterPosition(Position)); 
         
     }
 
@@ -96,7 +100,7 @@ public class UnitControl : MonoBehaviour
     {
 
         OnAUnitSelected();
-        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackablePositions.CenterPosition(Position)); // TODO Change 'moveablePositions' to not be one static location - change to where the unit already is
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackablePositions.CenterPosition(Position)); 
 
        
     }
@@ -114,8 +118,8 @@ public class UnitControl : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //TODO D1: Summon all of pieces to their respective starting positions - including z
-        //TODO D2: Make it so that multiple pieces can only share a tile if their have different z positions
+        
+        //TODO: C1 Z Axis Position Sharing - Make it so that multiple pieces can only share a tile if their have different z positions
         cam = Camera.main;
 
         GridPlates.Instance.UnitSelected += OnAUnitSelected; // this is an event that all units will be subscribed to
@@ -136,7 +140,7 @@ public class UnitControl : MonoBehaviour
 
 
 
-    private void OnAUnitSelected() // TODO A1 Fill this out so that you dont always have the unit's hitboxes on
+    private void OnAUnitSelected() 
     {
         //disable box collider for all units until an attack or move has taken place - then call UnitDeselect
         interactionLocked = true;

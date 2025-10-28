@@ -36,7 +36,7 @@ public class GameManager : Singleton<GameManager>       //this end part makes th
 
     public void StartGame()
     {
-        for (int i = 0; i < players.Length; i++) // TODO E1: When you get teams - loop through every player and there alive units. Assign the team through unitControl
+        for (int i = 0; i < players.Length; i++) 
         {
             PlayerState player = players[i];
             foreach (var unit in player.aliveUnits)
