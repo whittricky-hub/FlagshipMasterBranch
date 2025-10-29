@@ -26,7 +26,7 @@ public class UnitControl : MonoBehaviour
     //TODO: D1 Fire Emblem Movement - Implement movement so that you need a clear path to your choosen position
     //TODO: D2a Boey Placing - Ships can place boeys
     //TODO: D2b Terrain obstacles - The Grid spawns with however many boeys that are pieces that cannot be moved by either player/ team
-    //TODO SideIdea Subs Anchor Hook - Subs can choose to latch onto a ship above it, forcing both it and the ship to be locked out of movement
+    //TODO: Z Subs Anchor Hook - Subs can choose to latch onto a ship above it, forcing both it and the ship to be locked out of movement
     public Vector3Int Position { get => position; set { position = value; transform.position = (Vector3)value+(Vector3)Vector2.one*.5f; } } 
     //value is a key word, it represent what you'll be changing
 
@@ -58,8 +58,10 @@ public class UnitControl : MonoBehaviour
 
 
 
-    private void OnValidate()
+    private void OnValidate() // TODO 1 Adding New Units Problems: When adding a new unit, it screws around with many things. How to add a new unit with it being able to control properly and not have other units freak out as well?
     {
+        
+        //TODO: 3 - Have a button that hides / shows certain units depending on what layer you're currently own
         Position = position;      //unity can only access fields, not processes
         //^^ if in unity position is changed, Position will update with it
         if (moveablePositions != null)
@@ -71,7 +73,7 @@ public class UnitControl : MonoBehaviour
 
     private void OnMouseUp() 
     {
-
+        //TODO: 3 - Fix not being able to click on units that aren't on z layer 0 - probably need to set z someplace different than the unity bar
         if (interactionLocked)
             return; // ignore clicks while in movement/attack selection mode
 
