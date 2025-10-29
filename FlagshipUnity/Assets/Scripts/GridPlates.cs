@@ -101,6 +101,7 @@ public class GridPlates : Singleton<GridPlates>
         {
             // TODO: A1 Distant Attacking - Have a different ActionBar button for attacking close up versus far away. The far attack will occur 1 turn later / aka, after the opponent has taken their turn
             // TODO: A2 Attack Explosion -  Where you click on the grid would create a "+" symbol (Drawing and actually attacking) at that position
+            // TODO: A3 Distant Attack Time - Have the distant attack take a turn to apply the damage
             ActionBar.Instance.SelectedUnit.AttackSelectedPosition(cellPosition); 
             
             //Afterwards, delete the plates created

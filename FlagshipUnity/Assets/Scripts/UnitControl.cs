@@ -73,7 +73,7 @@ public class UnitControl : MonoBehaviour
 
     private void OnMouseUp() 
     {
-        //TODO: 3 - Fix not being able to click on units that aren't on z layer 0 - probably need to set z someplace different than the unity bar
+        //TODO: 2 - Fix not being able to click on units that aren't on z layer 0 - probably need to set z someplace different than the unity bar
         if (interactionLocked)
             return; // ignore clicks while in movement/attack selection mode
 
