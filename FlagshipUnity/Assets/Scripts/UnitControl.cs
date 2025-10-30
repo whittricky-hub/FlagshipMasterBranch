@@ -27,6 +27,9 @@ public class UnitControl : MonoBehaviour
     //TODO: D2a Boey Placing - Ships can place boeys
     //TODO: D2b Terrain obstacles - The Grid spawns with however many boeys that are pieces that cannot be moved by either player/ team
     //TODO: Z Subs Anchor Hook - Subs can choose to latch onto a ship above it, forcing both it and the ship to be locked out of movement
+    public BoardMask missiablePositions;
+    public BoardMask explosionRadius;
+
     public Vector3Int Position { get => position; set { position = value; transform.position = (Vector3)value+(Vector3)Vector2.one*.5f; } } 
     //value is a key word, it represent what you'll be changing
 
@@ -102,10 +105,17 @@ public class UnitControl : MonoBehaviour
     {
 
         OnAUnitSelected();
-        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackablePositions.CenterPosition(Position)); 
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackablePositions.CenterPosition(Position));
 
-       
+
     }
+
+    public void InitiateMissileAttack()
+    {
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, missiablePositions.CenterPosition(Position)); // TODO: Make it so that after you've selected the position for the missile, make it do damage across multiple squares - specifically according to the Explosion Radius BoardMask
+
+    }
+
 
     public void AttackSelectedPosition(Vector3Int attackPos)
     {

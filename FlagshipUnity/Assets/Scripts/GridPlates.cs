@@ -16,7 +16,7 @@ public class GridPlates : Singleton<GridPlates>
 
     Camera cam;
 
-    public enum PlateType {MOVE, ATTACK };
+    public enum PlateType {MOVE, ATTACK }; //TODO: Add a Missile type and a tile in the Pallet Manager
 
     public event System.Action UnitSelected;
     public event System.Action UnitDeselected;

@@ -23,6 +23,11 @@ public class ActionBar : Singleton<ActionBar>
         selectedUnit.InitiatePieceAttack(); 
     }
 
+    public void MissileButton()
+    {
+        selectedUnit.InitiateMissileAttack();
+    }
+
     /// <summary>
     /// Shows the the actions from the actionBar for that specific piece
     /// </summary>
