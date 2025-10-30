@@ -10,7 +10,6 @@ public class ActionBar : Singleton<ActionBar>
     private UnitControl selectedUnit;   //field
     public UnitControl SelectedUnit => selectedUnit; //property - has get permissions only
 
-  
 
     public void MoveButton()
     {

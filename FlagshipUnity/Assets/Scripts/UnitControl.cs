@@ -126,6 +126,16 @@ public class UnitControl : MonoBehaviour
             
     }
 
+    public void AttackSurroundingPosition(Vector3Int attackPos) // TODO: Implement to be the same as AttackSelectedPosition, but use the area defined by Explosion Radius BoardMasks
+    {
+        foreach (var livingUnit in GameManager.Instance.AllLivingUnits)
+        {
+            if (livingUnit.Position == attackPos)
+                livingUnit.Health -= 1;
+        }
+
+    }
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

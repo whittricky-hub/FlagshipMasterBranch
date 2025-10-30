@@ -13,10 +13,14 @@ public class GridPlates : Singleton<GridPlates>
     //int x = 5     the 5 is the object, the x is the field storing said object
     [SerializeField] private TileBase movePlate; 
     [SerializeField] private TileBase attackPlate;
+    [SerializeField] private TileBase missilePlate;
+
+
 
     Camera cam;
 
-    public enum PlateType {MOVE, ATTACK }; //TODO: Add a Missile type and a tile in the Pallet Manager
+    public enum PlateType {MOVE, ATTACK, MISSILE }; //TODO: Add a Missile type and a tile in the Pallet Manager
+    // TODO: Gotta make it so that there's more space on the board - and that all of the moveable spaces are within a set 'board'
 
     public event System.Action UnitSelected;
     public event System.Action UnitDeselected;
@@ -71,6 +75,7 @@ public class GridPlates : Singleton<GridPlates>
     {
         PlateType.MOVE => movePlate,
         PlateType.ATTACK => attackPlate,
+        PlateType.MISSILE => missilePlate,
         _ => throw new System.NotImplementedException()
     };
 
@@ -108,6 +113,13 @@ public class GridPlates : Singleton<GridPlates>
             tilemap.ClearAllTiles();
             UnitControl.interactionLocked = false;
 
+        }
+        if (tilemap.GetTile(cellPosition) == missilePlate)
+        {
+            ActionBar.Instance.SelectedUnit.AttackSelectedPosition(cellPosition);
+
+            tilemap.ClearAllTiles();
+            UnitControl.interactionLocked = false;
         }
 
         UnitDeselected.Invoke();
