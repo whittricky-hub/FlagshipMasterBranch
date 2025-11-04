@@ -148,7 +148,8 @@ public class UnitControl : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
+        ActionBar.Instance.SetSelectionVisualFalse();
         //TODO: C1 Z Axis  - Make it so that multiple pieces can only share a tile if their have different z positions
         cam = Camera.main;
 

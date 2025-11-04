@@ -15,17 +15,24 @@ public class ActionBar : Singleton<ActionBar>
     public void MoveButton()
     {
         selectedUnit.InitiatePieceMovement();
+        selectionVisual.gameObject.SetActive(true);
+
+
 
     }
 
     public void AttackButton()
     {
-        selectedUnit.InitiatePieceAttack(); 
+        selectedUnit.InitiatePieceAttack();
+        selectionVisual.gameObject.SetActive(true);
+
     }
 
     public void MissileButton()
     {
         selectedUnit.InitiateMissileAttack();
+        selectionVisual.gameObject.SetActive(true);
+
     }
 
     /// <summary>
@@ -38,6 +45,7 @@ public class ActionBar : Singleton<ActionBar>
         selectedUnit = unit;
         selectionVisual.gameObject.SetActive(true); //TODO Make it so that it isn't theer when the game starts
         selectionVisual.position = unit.Position; // TODO Change to be slightly to the right and up (to actually match the unit's image position)
+
     }
 
     public void OnDeselectPiece()
@@ -46,6 +54,10 @@ public class ActionBar : Singleton<ActionBar>
         buttonPanel.SetActive(false);
         selectionVisual.gameObject.SetActive(false);
 
+    }
+    public void SetSelectionVisualFalse() 
+    {
+        selectionVisual.gameObject.SetActive(false);
     }
 
     // Update is called once per frame

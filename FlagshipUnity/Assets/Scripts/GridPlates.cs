@@ -117,7 +117,8 @@ public class GridPlates : Singleton<GridPlates>
             ActionBar.Instance.SelectedUnit.AttackSurroundingPosition(cellPosition);
 
         }
-
+        
+        ActionBar.Instance.SetSelectionVisualFalse();
         UnitDeselected.Invoke();
         tilemap.ClearAllTiles();
 
