@@ -14,9 +14,9 @@ public class UnitControl : MonoBehaviour
     private PlayerState owner;
     Camera cam;
 
-    public static bool interactionLocked = false;
+    bool interactionLocked = false;
 
-    new Collider2D collider;
+    Collider2D mycollider;
 
 
     public BoardMask moveablePositions;
@@ -74,11 +74,13 @@ public class UnitControl : MonoBehaviour
     }
 
 
+
+
     private void OnMouseUp() 
     {
         //TODO: 2 - Fix not being able to click on units that aren't on z layer 0 - probably need to set z someplace different than the unity bar
-        if (interactionLocked)
-            return; // ignore clicks while in movement/attack selection mode
+        //if (interactionLocked)
+        //    return; // ignore clicks while in movement/attack selection mode
 
         Debug.Log(name); // isn't happening until I change something in unity, such as position?
         ActionBar.Instance.OnSelectUnit(this);  // Selecting the unit you've clicked on
@@ -112,7 +114,7 @@ public class UnitControl : MonoBehaviour
 
     public void InitiateMissileAttack()
     {
-        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, missiablePositions.CenterPosition(Position)); // TODO: Make it so that after you've selected the position for the missile, make it do damage across multiple squares - specifically according to the Explosion Radius BoardMask
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MISSILE, missiablePositions.CenterPosition(Position)); // TODO: Make it so that after you've selected the position for the missile, make it do damage across multiple squares - specifically according to the Explosion Radius BoardMask
 
     }
 
@@ -120,7 +122,7 @@ public class UnitControl : MonoBehaviour
     public void AttackSelectedPosition(Vector3Int attackPos)
     {
         foreach(var livingUnit in GameManager.Instance.AllLivingUnits){
-            if(livingUnit.Position == attackPos)
+            if(livingUnit.Position == attackPos )
                 livingUnit.Health -= 1;
         }
             
@@ -130,9 +132,15 @@ public class UnitControl : MonoBehaviour
     {
         foreach (var livingUnit in GameManager.Instance.AllLivingUnits)
         {
-            if (livingUnit.Position == attackPos)
-                livingUnit.Health -= 1;
-        }
+            // manually setting the explosion radius
+            if (attackPos == livingUnit.Position && attackPos.y == livingUnit.Position.y /*&& livingUnit.Team != this.Team*/) //Can get a unit at a position?
+            //if (attackPos.x == livingUnit.Position.x && attackPos.y == livingUnit.Position.y)
+
+                    //TODO Fix this^ method from hitting teammates - like, add a check to see if this.team is != to livingUnit.Position at attackPos or something alike
+
+                    //explosionRadius.Contains(livingUnit.Position)) //Setting it with the BoardMask
+                    livingUnit.Health -= 1;     //TODO (Add a different tile? - think it's getting confused as a ATTACK tile?)Issue of when you click the do a missile attack but click directly on a unit, it does damage to them instead of missing
+        }                                   
 
     }
 
@@ -141,7 +149,7 @@ public class UnitControl : MonoBehaviour
     void Start()
     {
         
-        //TODO: C1 Z Axis Position Sharing - Make it so that multiple pieces can only share a tile if their have different z positions
+        //TODO: C1 Z Axis  - Make it so that multiple pieces can only share a tile if their have different z positions
         cam = Camera.main;
 
         GridPlates.Instance.UnitSelected += OnAUnitSelected; // this is an event that all units will be subscribed to
@@ -149,24 +157,30 @@ public class UnitControl : MonoBehaviour
 
         Position = position;
 
-        collider = GetComponent<Collider2D>();
-        if (collider != null)
-        {
-            collider.enabled = false;
-            collider.enabled = true;
-        }
+        mycollider = GetComponent<Collider2D>();
 
-        
-
+        //if (collider != null)
+        //{
+        //    collider.enabled = false;
+        //    collider.enabled = true;
+        //}
     }
 
+    
+
+    private void OnDestroy()
+    {
+        GridPlates.Instance.UnitSelected -= OnAUnitSelected; 
+        GridPlates.Instance.UnitDeselected -= OnAUnitDeselected;
+
+    }
 
 
     private void OnAUnitSelected() 
     {
         //disable box collider for all units until an attack or move has taken place - then call UnitDeselect
         interactionLocked = true;
-        collider.enabled = false;
+        mycollider.enabled = false;
         
         
     }
@@ -174,7 +188,7 @@ public class UnitControl : MonoBehaviour
     public void OnAUnitDeselected()
     {
         interactionLocked = false;
-        collider.enabled = true;
+        mycollider.enabled = true;
     }
 
     // Update is called once per frame

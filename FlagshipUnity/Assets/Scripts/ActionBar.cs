@@ -8,6 +8,7 @@ public class ActionBar : Singleton<ActionBar>
     //
     public GameObject buttonPanel;      
     private UnitControl selectedUnit;   //field
+    public Transform selectionVisual;
     public UnitControl SelectedUnit => selectedUnit; //property - has get permissions only
 
 
@@ -35,12 +36,15 @@ public class ActionBar : Singleton<ActionBar>
     {
         buttonPanel.SetActive(true);
         selectedUnit = unit;
+        selectionVisual.gameObject.SetActive(true); //TODO Make it so that it isn't theer when the game starts
+        selectionVisual.position = unit.Position; // TODO Change to be slightly to the right and up (to actually match the unit's image position)
     }
 
     public void OnDeselectPiece()
     {
         //make button panel disappear
         buttonPanel.SetActive(false);
+        selectionVisual.gameObject.SetActive(false);
 
     }
 

@@ -63,7 +63,7 @@ public class GridPlates : Singleton<GridPlates>
                 // can attack empty tiles
 
 
-            if (unitsToCompare.Select(u => u.Position).Contains(position) /*check if unit selected is on opposite team*/) 
+            if (unitsToCompare.Select(u => u.Position).Contains(position) /*check if unit selected is on opposite team*/ && platetype != PlateType.MISSILE) 
             {
                 continue;
             }
@@ -98,28 +98,24 @@ public class GridPlates : Singleton<GridPlates>
             //Call the unit to move to cellPosition
             ActionBar.Instance.SelectedUnit.MoveToPosition(cellPosition);    
             //Afterwards, delete the plates created
-            tilemap.ClearAllTiles();
-            UnitControl.interactionLocked = false;
+            
 
         }
-        if (tilemap.GetTile(cellPosition) == attackPlate)
+        else if (tilemap.GetTile(cellPosition) == attackPlate)
         {
             // TODO: A1 Distant Attacking - Have a different ActionBar button for attacking close up versus far away. The far attack will occur 1 turn later / aka, after the opponent has taken their turn
-            // TODO: A2 Attack Explosion -  Where you click on the grid would create a "+" symbol (Drawing and actually attacking) at that position
+            // TODO: A2 Attack Explosion -  Where you click on the grid would create a "+" hurt box area (Drawing and actually attacking) at that position
             // TODO: A3 Distant Attack Time - Have the distant attack take a turn to apply the damage
             ActionBar.Instance.SelectedUnit.AttackSelectedPosition(cellPosition); 
             
             //Afterwards, delete the plates created
-            tilemap.ClearAllTiles();
-            UnitControl.interactionLocked = false;
 
         }
-        if (tilemap.GetTile(cellPosition) == missilePlate)
+        else if (tilemap.GetTile(cellPosition) == missilePlate)
         {
-            ActionBar.Instance.SelectedUnit.AttackSelectedPosition(cellPosition);
+            //ActionBar.Instance.SelectedUnit.AttackSelectedPosition(cellPosition);
+            ActionBar.Instance.SelectedUnit.AttackSurroundingPosition(cellPosition);
 
-            tilemap.ClearAllTiles();
-            UnitControl.interactionLocked = false;
         }
 
         UnitDeselected.Invoke();
