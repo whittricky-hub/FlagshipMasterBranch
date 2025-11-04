@@ -7,7 +7,7 @@ public class ActionBar : Singleton<ActionBar>
     //Purpose: Display health of a piece you've clicked on and show the actions that piece can take : moving and attacking/ sending missile
     //
     public GameObject buttonPanel;      
-    private UnitControl selectedUnit;   //field
+    private UnitControl selectedUnit = null;   //field
     public Transform selectionVisual;
     public UnitControl SelectedUnit => selectedUnit; //property - has get permissions only
 
@@ -40,7 +40,7 @@ public class ActionBar : Singleton<ActionBar>
     /// <param name="piece"></param>
     public void OnSelectUnit(UnitControl unit)
     {
-        buttonPanel.SetActive(true);
+        //buttonPanel.SetActive(true);
         selectedUnit = unit;
         selectionVisual.gameObject.SetActive(true); 
         selectionVisual.position = (Vector3)unit.Position + (Vector3)Vector2.one*.5f; 
@@ -50,8 +50,9 @@ public class ActionBar : Singleton<ActionBar>
     public void OnDeselectPiece()
     {
         //make button panel disappear
-        buttonPanel.SetActive(false);
+        //buttonPanel.SetActive(false);      only makes the move button dissappear?
         selectionVisual.gameObject.SetActive(false);
+        selectedUnit = null;
 
     }
     public void SetSelectionVisualFalse() 

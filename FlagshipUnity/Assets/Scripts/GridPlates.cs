@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine.EventSystems;
 
 /// <summary>
 /// Displays the boxes/ tiles that are interacted with in the game
@@ -50,7 +51,7 @@ public class GridPlates : Singleton<GridPlates>
     public void DrawPlates(PlateType platetype, IEnumerable<Vector3Int> positions) 
     {
         tilemap.ClearAllTiles();
-        UnitSelected.Invoke(); // When gridPlates and spawned, disable the colliders for the units
+        UnitSelected.Invoke(); // When gridPlates are spawned, disable the colliders for the units
 
         
 
@@ -87,18 +88,20 @@ public class GridPlates : Singleton<GridPlates>
     public void OnMouseUp()
     {
         //SetPositionOfBoat(this);
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            return;
 
        Vector3 mouseWorldPosition =cam.ScreenToWorldPoint(Input.mousePosition);
        Vector3Int cellPosition = tilemap.WorldToCell(mouseWorldPosition);        //Grabbing the position of your mouse, and converting it to the cells on the grid
-       //Debug.Log(var);
+                                                                                 //Debug.Log(var);
 
         //if move plate on the place you click
         if (tilemap.GetTile(cellPosition) == movePlate)
         {
             //Call the unit to move to cellPosition
-            ActionBar.Instance.SelectedUnit.MoveToPosition(cellPosition);    
+            ActionBar.Instance.SelectedUnit.MoveToPosition(cellPosition);
             //Afterwards, delete the plates created
-            
+            //ActionBar.Instance.OnDeselectPiece();
 
         }
         else if (tilemap.GetTile(cellPosition) == attackPlate)
@@ -106,19 +109,21 @@ public class GridPlates : Singleton<GridPlates>
             // TODO: A1 Distant Attacking - Have a different ActionBar button for attacking close up versus far away. The far attack will occur 1 turn later / aka, after the opponent has taken their turn
             // TODO: A2 Attack Explosion -  Where you click on the grid would create a "+" hurt box area (Drawing and actually attacking) at that position
             // TODO: A3 Distant Attack Time - Have the distant attack take a turn to apply the damage
-            ActionBar.Instance.SelectedUnit.AttackSelectedPosition(cellPosition); 
-            
+            ActionBar.Instance.SelectedUnit.AttackSelectedPosition(cellPosition);
+            //ActionBar.Instance.OnDeselectPiece();
             //Afterwards, delete the plates created
 
         }
         else if (tilemap.GetTile(cellPosition) == missilePlate)
         {
-            //ActionBar.Instance.SelectedUnit.AttackSelectedPosition(cellPosition);
             ActionBar.Instance.SelectedUnit.AttackSurroundingPosition(cellPosition);
-
+            //ActionBar.Instance.OnDeselectPiece();
         }
-        
+
+
         ActionBar.Instance.SetSelectionVisualFalse();
+        ActionBar.Instance.OnDeselectPiece();
+        //TODO: Fix this ^^ activating when clicking on the ActionBar Buttons - and get rid of it in each of the if/ else if statements
         UnitDeselected.Invoke();
         tilemap.ClearAllTiles();
 

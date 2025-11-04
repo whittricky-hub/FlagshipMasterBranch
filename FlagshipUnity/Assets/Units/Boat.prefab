@@ -117,7 +117,7 @@ Transform:
   m_GameObject: {fileID: 8953608011714707030}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.5, y: -2.5, z: 0}
+  m_LocalPosition: {x: -0.5, y: -2.5, z: -0.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -144,6 +144,14 @@ MonoBehaviour:
     rows: 3
     cols: 3
     values: 010001000000010001
+  missiablePositions:
+    rows: 4
+    cols: 4
+    values: 
+  explosionRadius:
+    rows: 4
+    cols: 4
+    values: 
   position: {x: -1, y: -3, z: 0}
   Health: 3
 --- !u!61 &2126363840586345583

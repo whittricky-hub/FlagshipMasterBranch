@@ -14,14 +14,12 @@ public class UnitControl : MonoBehaviour
     private PlayerState owner;
     Camera cam;
 
-    bool interactionLocked = false;
 
     Collider2D mycollider;
 
 
     public BoardMask moveablePositions;
     public BoardMask attackablePositions;
-    //attackExplosionTiles
     //TODO: B1 Top Left Movement Square -  Fix it so that it doesn't always force the top left movement square to be on
     //TODO: D1 Fire Emblem Movement - Implement movement so that you need a clear path to your choosen position
     //TODO: D2a Boey Placing - Ships can place boeys
@@ -30,19 +28,10 @@ public class UnitControl : MonoBehaviour
     public BoardMask missiablePositions;
     public BoardMask explosionRadius;
 
-    public Vector3Int Position { get => position; set { position = value; transform.position = (Vector3)value+(Vector3)Vector2.one*.5f; } } 
+    public Vector3Int Position { get => position; set { position = value; transform.position = (Vector3)value + new Vector3(0.5f, 0.5f, -0.1f); } } 
     //value is a key word, it represent what you'll be changing
 
-    //    public Vector3Int Position
-    //{
-    //    get => position;
-    //    set
-    //    {
-    //        position = value;
-    //        // Convert the grid cell center to world space
-    //        transform.position = GridPlates.Instance.GetWorldCenterFromCell(value);
-    //    }
-    //}
+  
 
     //3 ints tied together
     [SerializeField]        //this is an attribute - specifically for position
@@ -51,11 +40,12 @@ public class UnitControl : MonoBehaviour
     public int Team { get; set; } // Captial for properties
 
     // layers: 0 for sea level/ boats, -1 for subs/ underwater, +1 for sky/ planes 
-    // No magic numbers!! Make these^^ constants
 
     public const int SEA_LEVEL = 0;
     public const int SKY = 1;
     public const int UNDERWATER = -1;
+    // No magic numbers!! Make these^^ constants
+
 
     public int Health = 3; // placeholder for each of the pieces health / how manys times a single piece can be hit by an attack
 
@@ -114,6 +104,7 @@ public class UnitControl : MonoBehaviour
 
     public void InitiateMissileAttack()
     {
+        OnAUnitSelected();
         GridPlates.Instance.DrawPlates(GridPlates.PlateType.MISSILE, missiablePositions.CenterPosition(Position)); // TODO: Make it so that after you've selected the position for the missile, make it do damage across multiple squares - specifically according to the Explosion Radius BoardMask
 
     }
@@ -153,34 +144,41 @@ public class UnitControl : MonoBehaviour
         //TODO: C1 Z Axis  - Make it so that multiple pieces can only share a tile if their have different z positions
         cam = Camera.main;
 
-        GridPlates.Instance.UnitSelected += OnAUnitSelected; // this is an event that all units will be subscribed to
         GridPlates.Instance.UnitDeselected += OnAUnitDeselected;
+        GridPlates.Instance.UnitSelected += OnAUnitSelected; // this is an event that all units will be subscribed to
 
         Position = position;
 
         mycollider = GetComponent<Collider2D>();
+        mycollider.enabled = true;
 
-        //if (collider != null)
-        //{
-        //    collider.enabled = false;
-        //    collider.enabled = true;
-        //}
+
     }
-
-    
-
-    private void OnDestroy()
+    void OnDrawGizmos()
     {
-        GridPlates.Instance.UnitSelected -= OnAUnitSelected; 
-        GridPlates.Instance.UnitDeselected -= OnAUnitDeselected;
+        if (mycollider == null)
+            mycollider = GetComponent<Collider2D>();
 
+        if (mycollider != null)
+        {
+            Gizmos.color = Color.green;
+            Gizmos.DrawWireCube(mycollider.bounds.center, mycollider.bounds.size);
+        }
     }
+
+
+
+    //private void OnDestroy()
+    //{
+    //    GridPlates.Instance.UnitSelected -= OnAUnitSelected; 
+    //    GridPlates.Instance.UnitDeselected -= OnAUnitDeselected;
+
+    //}
 
 
     private void OnAUnitSelected() 
     {
         //disable box collider for all units until an attack or move has taken place - then call UnitDeselect
-        interactionLocked = true;
         mycollider.enabled = false;
         
         
@@ -188,7 +186,6 @@ public class UnitControl : MonoBehaviour
 
     public void OnAUnitDeselected()
     {
-        interactionLocked = false;
         mycollider.enabled = true;
     }
 
