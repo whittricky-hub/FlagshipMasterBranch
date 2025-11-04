@@ -139,7 +139,7 @@ public class UnitControl : MonoBehaviour
                     //TODO Fix this^ method from hitting teammates - like, add a check to see if this.team is != to livingUnit.Position at attackPos or something alike
 
                     //explosionRadius.Contains(livingUnit.Position)) //Setting it with the BoardMask
-                    livingUnit.Health -= 1;     //TODO (Add a different tile? - think it's getting confused as a ATTACK tile?)Issue of when you click the do a missile attack but click directly on a unit, it does damage to them instead of missing
+                    livingUnit.Health --;     //TODO (Add a different tile? - think it's getting confused as a ATTACK tile?)Issue of when you click the do a missile attack but click directly on a unit, it does damage to them instead of missing
         }                                   
 
     }

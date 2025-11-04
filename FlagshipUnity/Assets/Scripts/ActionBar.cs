@@ -18,7 +18,6 @@ public class ActionBar : Singleton<ActionBar>
         selectionVisual.gameObject.SetActive(true);
 
 
-
     }
 
     public void AttackButton()
@@ -43,8 +42,8 @@ public class ActionBar : Singleton<ActionBar>
     {
         buttonPanel.SetActive(true);
         selectedUnit = unit;
-        selectionVisual.gameObject.SetActive(true); //TODO Make it so that it isn't theer when the game starts
-        selectionVisual.position = unit.Position; // TODO Change to be slightly to the right and up (to actually match the unit's image position)
+        selectionVisual.gameObject.SetActive(true); 
+        selectionVisual.position = (Vector3)unit.Position + (Vector3)Vector2.one*.5f; 
 
     }
 
