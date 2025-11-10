@@ -42,12 +42,13 @@ public class GameManager : Singleton<GameManager>       //this end part makes th
             foreach (var unit in player.aliveUnits)
             {
                 //looping through all units - get the
-                unit.Team = i; 
+                unit.Team = i;
             }
 
             //for each player, assign each player controls (and units)
         }
     }
 
+    
 
 }

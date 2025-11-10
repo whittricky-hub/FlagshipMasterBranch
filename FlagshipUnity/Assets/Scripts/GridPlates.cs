@@ -58,13 +58,13 @@ public class GridPlates : Singleton<GridPlates>
         foreach (Vector3Int position in positions)
         {
 
-            var unitsToCompare = platetype == PlateType.ATTACK ? GameManager.Instance.ActivePlayer.aliveUnits : GameManager.Instance.AllLivingUnits; // If attacking, checking/ exclude you units, if not, continue as normal
+            var unitsToCompare = platetype == PlateType.ATTACK ? GameManager.Instance.ActivePlayer.aliveUnits : GameManager.Instance.AllLivingUnits; // If attacking, checking/ exclude your units, if not, continue as normal
             //A unit on a tile about to drawn on is from a differnt team AND the tile about to be drawn is an attack tile, draw anyway
             //if platetype == attack, go ahead and draw - but don't hurt your own units
                 // can attack empty tiles
 
 
-            if (unitsToCompare.Select(u => u.Position).Contains(position) /*check if unit selected is on opposite team*/ && platetype != PlateType.MISSILE) 
+            if (unitsToCompare.Select(u => u.Position).Contains(position) /*&& platetype != PlateType.MISSILE*/) // TODO: Fix this only working for "Good" Units
             {
                 continue;
             }
@@ -102,22 +102,30 @@ public class GridPlates : Singleton<GridPlates>
             ActionBar.Instance.SelectedUnit.MoveToPosition(cellPosition);// TODO Issue: If a unit is on a different z-level, then it won't move (or be able to attack for that matter) anything else
             //Afterwards, delete the plates created
             //ActionBar.Instance.OnDeselectPiece();
+            GameManager.Instance.ProgressTurn();
+
+
 
         }
         else if (tilemap.GetTile(cellPosition) == attackPlate)
         {
-            // TODO: A1 Distant Attacking - Have a different ActionBar button for attacking close up versus far away. The far attack will occur 1 turn later / aka, after the opponent has taken their turn
-            // TODO: A2 Attack Explosion -  Where you click on the grid would create a "+" hurt box area (Drawing and actually attacking) at that position
-            // TODO: A3 Distant Attack Time - Have the distant attack take a turn to apply the damage
             ActionBar.Instance.SelectedUnit.AttackSelectedPosition(cellPosition);
             //ActionBar.Instance.OnDeselectPiece();
             //Afterwards, delete the plates created
+            GameManager.Instance.ProgressTurn();
+
 
         }
         else if (tilemap.GetTile(cellPosition) == missilePlate)
         {
             ActionBar.Instance.SelectedUnit.AttackSurroundingPosition(cellPosition);
+            // TODO: A1 Distant Attacking - Have a different ActionBar button for attacking close up versus far away. The far attack will occur 1 turn later / aka, after the opponent has taken their turn
+            // TODO: A2 Attack Explosion -  Where you click on the grid would create a "+" hurt box area (Drawing and actually attacking) at that position
+            // TODO: A3 Distant Attack Time - Have the distant attack take a turn to apply the damage
+
             //ActionBar.Instance.OnDeselectPiece();
+            GameManager.Instance.ProgressTurn();
+
         }
 
 
@@ -126,7 +134,6 @@ public class GridPlates : Singleton<GridPlates>
         //TODO: Fix this ^^ activating when clicking on the ActionBar Buttons - and get rid of it in each of the if/ else if statements
         UnitDeselected.Invoke();
         tilemap.ClearAllTiles();
-
     }
 
     // Update is called once per frame

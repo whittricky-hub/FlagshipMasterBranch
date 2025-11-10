@@ -29,8 +29,9 @@ public class UnitControl : MonoBehaviour
     //TODO: D2a Boey Placing - Ships can place boeys
     //TODO: D2b Terrain obstacles - The Grid spawns with however many boeys that are pieces that cannot be moved by either player/ team
     //TODO: Z Subs Anchor Hook - Subs can choose to latch onto a ship above it, forcing both it and the ship to be locked out of movement
+
+
     //TODO: Give a physical indicator of how much health each unit has
-    //TODO: Fix it so that the unit sprites are underneath each of the GridPlates
     public BoardMask missiablePositions;
     public BoardMask explosionRadius;
 
@@ -83,7 +84,11 @@ public class UnitControl : MonoBehaviour
         //if (interactionLocked)
         //    return; // ignore clicks while in movement/attack selection mode
 
-        Debug.Log(name); // isn't happening until I change something in unity, such as position?
+        if (GameManager.Instance.ActivePlayer.aliveUnits.Contains(this))
+            Debug.Log(name); // isn't happening until I change something in unity, such as position?
+        else
+            Debug.Log("This unit isn't on your team!");     // TODO: This is fine for now, but do make it so that, later on/ after your done implementing everything and don't need to test stuff out anymore, that this makes it so that you can only control *your* units during your turn
+
         ActionBar.Instance.OnSelectUnit(this);  // Selecting the unit you've clicked on
 
 
@@ -134,14 +139,11 @@ public class UnitControl : MonoBehaviour
     {
         foreach (var livingUnit in GameManager.Instance.AllLivingUnits)
         {
-            // manually setting the explosion radius
-            if (attackPos == livingUnit.Position && attackPos.y == livingUnit.Position.y /*&& livingUnit.Team != this.Team*/) //Can get a unit at a position?
-            //if (attackPos.x == livingUnit.Position.x && attackPos.y == livingUnit.Position.y)
+            if (livingUnit.Position == attackPos && livingUnit.UnitLayer == this.UnitLayer) // TODO: Fix this from *not* doing friendly fire
 
-                    //TODO : Fix this^ method from hitting teammates - like, add a check to see if this.team is != to livingUnit.Position at attackPos or something alike
 
-                    //explosionRadius.Contains(livingUnit.Position)) //Setting it with the BoardMask
-                    livingUnit.Health --;     
+                //explosionRadius.Contains(livingUnit.Position)) //Setting it with the BoardMask
+                livingUnit.Health -=1;     
         }                                   
 
     }
