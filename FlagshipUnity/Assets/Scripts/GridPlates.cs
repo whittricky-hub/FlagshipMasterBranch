@@ -99,7 +99,7 @@ public class GridPlates : Singleton<GridPlates>
         if (tilemap.GetTile(cellPosition) == movePlate)
         {
             //Call the unit to move to cellPosition
-            ActionBar.Instance.SelectedUnit.MoveToPosition(cellPosition);
+            ActionBar.Instance.SelectedUnit.MoveToPosition(cellPosition);// TODO Issue: If a unit is on a different z-level, then it won't move (or be able to attack for that matter) anything else
             //Afterwards, delete the plates created
             //ActionBar.Instance.OnDeselectPiece();
 

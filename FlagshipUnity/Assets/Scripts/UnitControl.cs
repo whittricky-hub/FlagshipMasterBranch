@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 /// <summary>
@@ -10,6 +11,9 @@ using UnityEngine;
 /// </summary>
 public class UnitControl : MonoBehaviour
 {
+
+    //TODO Priorities: Turns -> Timed explosion hits , and units on different layers
+    //TODO Priorities part 2: Title screen, a set board space
 
     private PlayerState owner;
     Camera cam;
@@ -32,7 +36,6 @@ public class UnitControl : MonoBehaviour
 
     public Vector3Int Position { get => position; set { position = value; transform.position = (Vector3)value + new Vector3(0.5f, 0.5f, -0.1f); } } 
     //value is a key word, it represent what you'll be changing
-
   
 
     //3 ints tied together
@@ -40,13 +43,19 @@ public class UnitControl : MonoBehaviour
     private Vector3Int position;     // will be referenced with the getter and setter
                                      // when you edit the property, it will transform the actually position of the unit
     public int Team { get; set; } // Captial for properties
+    public enum Teams { GOOD = 0, BAD = 1};
+    public Teams TeamType;
 
     // layers: 0 for sea level/ boats, -1 for subs/ underwater, +1 for sky/ planes 
 
-    public const int SEA_LEVEL = 0;
-    public const int SKY = 1;
-    public const int UNDERWATER = -1;
+    //public const int SEA_LEVEL = 0;
+    //public const int SKY = 1;
+    //public const int UNDERWATER = -1;
     // No magic numbers!! Make these^^ constants
+    //public int layer;
+    public enum LayerType { UNDERWATER = -1, SEA_LEVEL = 0, SKY = 1};
+    public LayerType UnitLayer;
+    
 
 
     public int Health = 3; // placeholder for each of the pieces health / how manys times a single piece can be hit by an attack
@@ -115,7 +124,7 @@ public class UnitControl : MonoBehaviour
     public void AttackSelectedPosition(Vector3Int attackPos)
     {
         foreach(var livingUnit in GameManager.Instance.AllLivingUnits){
-            if(livingUnit.Position == attackPos )
+            if(livingUnit.Position == attackPos && livingUnit.UnitLayer == this.UnitLayer && livingUnit.TeamType != this.TeamType ) // checks to see if the position of the ATTACK GridPlate selected, the layer of the attacking unit to the unit being attacked, and the teams of the two units are each the same / not the same in regards to the teams
                 livingUnit.Health -= 1;
         }
             
@@ -129,7 +138,7 @@ public class UnitControl : MonoBehaviour
             if (attackPos == livingUnit.Position && attackPos.y == livingUnit.Position.y /*&& livingUnit.Team != this.Team*/) //Can get a unit at a position?
             //if (attackPos.x == livingUnit.Position.x && attackPos.y == livingUnit.Position.y)
 
-                    //TODO Fix this^ method from hitting teammates - like, add a check to see if this.team is != to livingUnit.Position at attackPos or something alike
+                    //TODO : Fix this^ method from hitting teammates - like, add a check to see if this.team is != to livingUnit.Position at attackPos or something alike
 
                     //explosionRadius.Contains(livingUnit.Position)) //Setting it with the BoardMask
                     livingUnit.Health --;     
