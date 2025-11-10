@@ -64,7 +64,7 @@ public class GridPlates : Singleton<GridPlates>
                 // can attack empty tiles
 
 
-            if (unitsToCompare.Select(u => u.Position).Contains(position) /*&& platetype != PlateType.MISSILE*/) // TODO: Fix this only working for "Good" Units
+            if (unitsToCompare.Select(u => u.Position).Contains(position) && platetype != PlateType.MISSILE)
             {
                 continue;
             }
@@ -99,7 +99,7 @@ public class GridPlates : Singleton<GridPlates>
         if (tilemap.GetTile(cellPosition) == movePlate)
         {
             //Call the unit to move to cellPosition
-            ActionBar.Instance.SelectedUnit.MoveToPosition(cellPosition);// TODO Issue: If a unit is on a different z-level, then it won't move (or be able to attack for that matter) anything else
+            ActionBar.Instance.SelectedUnit.MoveToPosition(cellPosition);
             //Afterwards, delete the plates created
             //ActionBar.Instance.OnDeselectPiece();
             GameManager.Instance.ProgressTurn();
@@ -119,7 +119,6 @@ public class GridPlates : Singleton<GridPlates>
         else if (tilemap.GetTile(cellPosition) == missilePlate)
         {
             ActionBar.Instance.SelectedUnit.AttackSurroundingPosition(cellPosition);
-            // TODO: A1 Distant Attacking - Have a different ActionBar button for attacking close up versus far away. The far attack will occur 1 turn later / aka, after the opponent has taken their turn
             // TODO: A2 Attack Explosion -  Where you click on the grid would create a "+" hurt box area (Drawing and actually attacking) at that position
             // TODO: A3 Distant Attack Time - Have the distant attack take a turn to apply the damage
 

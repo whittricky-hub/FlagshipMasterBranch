@@ -12,7 +12,7 @@ using UnityEngine;
 public class UnitControl : MonoBehaviour
 {
 
-    //TODO Priorities: Turns -> Timed explosion hits , and units on different layers
+    //TODO Priorities: Turns -> Timed explosion hits
     //TODO Priorities part 2: Title screen, a set board space
 
     private PlayerState owner;
@@ -25,10 +25,10 @@ public class UnitControl : MonoBehaviour
     public BoardMask moveablePositions;
     public BoardMask attackablePositions;
     //TODO: B1 Top Left Movement Square -  Fix it so that it doesn't always force the top left movement square to be on
-    //TODO: D1 Fire Emblem Movement - Implement movement so that you need a clear path to your choosen position
-    //TODO: D2a Boey Placing - Ships can place boeys
-    //TODO: D2b Terrain obstacles - The Grid spawns with however many boeys that are pieces that cannot be moved by either player/ team
-    //TODO: Z Subs Anchor Hook - Subs can choose to latch onto a ship above it, forcing both it and the ship to be locked out of movement
+    //TODO: Extra1 Fire Emblem Movement - Implement movement so that you need a clear path to your choosen position
+    //TODO: C2 Boey Placing - Ships can place boeys
+    //TODO: C1 Terrain obstacles - The Grid spawns with however many boeys that are pieces that cannot be moved by either player/ team
+    //TODO: Extra2 Subs Anchor Hook - Subs can choose to latch onto a ship above it, forcing both it and the ship to be locked out of movement
 
 
     //TODO: Give a physical indicator of how much health each unit has
@@ -80,16 +80,18 @@ public class UnitControl : MonoBehaviour
 
     private void OnMouseUp() 
     {
-        //TODO: 2 - Fix not being able to click on units that aren't on z layer 0 - probably need to set z someplace different than the unity bar
+
         //if (interactionLocked)
         //    return; // ignore clicks while in movement/attack selection mode
 
         if (GameManager.Instance.ActivePlayer.aliveUnits.Contains(this))
+        {
             Debug.Log(name); // isn't happening until I change something in unity, such as position?
+            ActionBar.Instance.OnSelectUnit(this);  // Selecting the unit you've clicked on
+        }
         else
             Debug.Log("This unit isn't on your team!");     // TODO: This is fine for now, but do make it so that, later on/ after your done implementing everything and don't need to test stuff out anymore, that this makes it so that you can only control *your* units during your turn
 
-        ActionBar.Instance.OnSelectUnit(this);  // Selecting the unit you've clicked on
 
 
 
@@ -121,8 +123,7 @@ public class UnitControl : MonoBehaviour
     public void InitiateMissileAttack()
     {
         OnAUnitSelected();
-        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MISSILE, missiablePositions.CenterPosition(Position)); // TODO: Make it so that after you've selected the position for the missile, make it do damage across multiple squares - specifically according to the Explosion Radius BoardMask
-
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MISSILE, missiablePositions.CenterPosition(Position)); 
     }
 
 
@@ -135,7 +136,7 @@ public class UnitControl : MonoBehaviour
             
     }
 
-    public void AttackSurroundingPosition(Vector3Int attackPos) // TODO: Implement to be the same as AttackSelectedPosition, but use the area defined by Explosion Radius BoardMasks
+    public void AttackSurroundingPosition(Vector3Int attackPos)
     {
         foreach (var livingUnit in GameManager.Instance.AllLivingUnits)
         {
