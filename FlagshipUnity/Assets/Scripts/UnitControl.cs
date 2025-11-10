@@ -25,6 +25,8 @@ public class UnitControl : MonoBehaviour
     //TODO: D2a Boey Placing - Ships can place boeys
     //TODO: D2b Terrain obstacles - The Grid spawns with however many boeys that are pieces that cannot be moved by either player/ team
     //TODO: Z Subs Anchor Hook - Subs can choose to latch onto a ship above it, forcing both it and the ship to be locked out of movement
+    //TODO: Give a physical indicator of how much health each unit has
+    //TODO: Fix it so that the unit sprites are underneath each of the GridPlates
     public BoardMask missiablePositions;
     public BoardMask explosionRadius;
 
@@ -51,7 +53,7 @@ public class UnitControl : MonoBehaviour
 
 
 
-    private void OnValidate() // TODO 1 Adding New Units Problems: When adding a new unit, it screws around with many things. How to add a new unit with it being able to control properly and not have other units freak out as well?
+    private void OnValidate()
     {
         
         //TODO: 3 - Have a button that hides / shows certain units depending on what layer you're currently own
@@ -130,7 +132,7 @@ public class UnitControl : MonoBehaviour
                     //TODO Fix this^ method from hitting teammates - like, add a check to see if this.team is != to livingUnit.Position at attackPos or something alike
 
                     //explosionRadius.Contains(livingUnit.Position)) //Setting it with the BoardMask
-                    livingUnit.Health --;     //TODO (Add a different tile? - think it's getting confused as a ATTACK tile?)Issue of when you click the do a missile attack but click directly on a unit, it does damage to them instead of missing
+                    livingUnit.Health --;     
         }                                   
 
     }
