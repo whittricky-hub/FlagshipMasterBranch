@@ -9,6 +9,10 @@ public class ActionBar : Singleton<ActionBar>
     public GameObject buttonPanel;      
     private UnitControl selectedUnit = null;   //field
     public Transform selectionVisual;
+    public Transform healthVisual;
+    public Transform healthVisual2;
+
+    public Transform missingHealthVisual;
     public UnitControl SelectedUnit => selectedUnit; //property - has get permissions only
 
 
@@ -16,6 +20,12 @@ public class ActionBar : Singleton<ActionBar>
     {
         selectedUnit.InitiatePieceMovement();
         selectionVisual.gameObject.SetActive(true);
+        healthVisual.gameObject.SetActive(false);
+        missingHealthVisual.gameObject.SetActive(false);
+        healthVisual.gameObject.SetActive(false);
+
+
+
 
 
     }
@@ -24,6 +34,10 @@ public class ActionBar : Singleton<ActionBar>
     {
         selectedUnit.InitiatePieceAttack();
         selectionVisual.gameObject.SetActive(true);
+        healthVisual.gameObject.SetActive(false);
+        missingHealthVisual.gameObject.SetActive(false);
+        healthVisual.gameObject.SetActive(false);
+
 
     }
 
@@ -31,6 +45,11 @@ public class ActionBar : Singleton<ActionBar>
     {
         selectedUnit.InitiateMissileAttack();
         selectionVisual.gameObject.SetActive(true);
+        healthVisual.gameObject.SetActive(false);
+        missingHealthVisual.gameObject.SetActive(false);
+        healthVisual.gameObject.SetActive(false);
+
+
 
     }
 
@@ -43,8 +62,19 @@ public class ActionBar : Singleton<ActionBar>
         //buttonPanel.SetActive(true);
         selectedUnit = unit;
         selectionVisual.gameObject.SetActive(true); 
-        selectionVisual.position = (Vector3)unit.Position + (Vector3)Vector2.one*.5f; 
+        selectionVisual.position = (Vector3)unit.Position + (Vector3)Vector2.one*.5f;
+        if (selectedUnit.Health >0)
+        {
+            healthVisual.gameObject.SetActive(true);
+            healthVisual2.gameObject.SetActive(true);
+            missingHealthVisual.gameObject.SetActive(true);
 
+            healthVisual.position = (Vector3)unit.Position + (Vector3)Vector2.one * 1.3f + (Vector3)Vector2.right * -1.2f;
+            healthVisual2.position = (Vector3)unit.Position + (Vector3)Vector2.one * 1.3f + (Vector3)Vector2.right * -1f;
+            missingHealthVisual.position = (Vector3)unit.Position + (Vector3)Vector2.one * 1.3f + (Vector3)Vector2.right * -.5f;
+
+
+        }
     }
 
     public void OnDeselectPiece()
@@ -52,12 +82,22 @@ public class ActionBar : Singleton<ActionBar>
         //make button panel disappear
         //buttonPanel.SetActive(false);      only makes the move button dissappear?
         selectionVisual.gameObject.SetActive(false);
+        healthVisual.gameObject.SetActive(false);
+        missingHealthVisual.gameObject.SetActive(false);
+        healthVisual.gameObject.SetActive(false);
+
+
         selectedUnit = null;
 
     }
-    public void SetSelectionVisualFalse() 
+    public void SetVisualsFalse() 
     {
         selectionVisual.gameObject.SetActive(false);
+        healthVisual.gameObject.SetActive(false);
+        missingHealthVisual.gameObject.SetActive(false);
+        healthVisual.gameObject.SetActive(false);
+
+
     }
 
     // Update is called once per frame

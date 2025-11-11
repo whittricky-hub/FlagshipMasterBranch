@@ -154,7 +154,8 @@ public class UnitControl : MonoBehaviour
     void Start()
     {
 
-        ActionBar.Instance.SetSelectionVisualFalse();
+        ActionBar.Instance.SetVisualsFalse();
+        
         //TODO: C1 Z Axis  - Make it so that multiple pieces can only share a tile if their have different z positions
         cam = Camera.main;
 

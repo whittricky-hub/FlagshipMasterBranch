@@ -128,7 +128,7 @@ public class GridPlates : Singleton<GridPlates>
         }
 
 
-        ActionBar.Instance.SetSelectionVisualFalse();
+        ActionBar.Instance.SetVisualsFalse();
         ActionBar.Instance.OnDeselectPiece();
         //TODO: Fix this ^^ activating when clicking on the ActionBar Buttons - and get rid of it in each of the if/ else if statements
         UnitDeselected.Invoke();
