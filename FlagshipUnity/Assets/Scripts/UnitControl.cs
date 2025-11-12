@@ -61,7 +61,7 @@ public class UnitControl : MonoBehaviour
 
     public int Health = 3; // placeholder for each of the pieces health / how manys times a single piece can be hit by an attack
 
-
+    // TODO Add a function where if a unit reaches 0 or less health, it is deleted/ destroyed. removed and it's position is replaced and "debris field" which takes up the space and is otherwise uninteractble
 
     private void OnValidate()
     {
@@ -90,9 +90,10 @@ public class UnitControl : MonoBehaviour
             ActionBar.Instance.OnSelectUnit(this);  // Selecting the unit you've clicked on
         }
         else
+        {
             Debug.Log("This unit isn't on your team!");     // TODO: This is fine for now, but do make it so that, later on/ after your done implementing everything and don't need to test stuff out anymore, that this makes it so that you can only control *your* units during your turn
-
-
+            ActionBar.Instance.OnSelectedEnemyUnit(this);
+        }
 
 
     }

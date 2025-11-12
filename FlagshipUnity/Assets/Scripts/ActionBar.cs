@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 public class ActionBar : Singleton<ActionBar>
@@ -11,8 +12,7 @@ public class ActionBar : Singleton<ActionBar>
     public Transform selectionVisual;
     public Transform healthVisual;
     public Transform healthVisual2;
-
-    public Transform missingHealthVisual;
+    public Transform healthVisual3;
     public UnitControl SelectedUnit => selectedUnit; //property - has get permissions only
 
 
@@ -20,9 +20,9 @@ public class ActionBar : Singleton<ActionBar>
     {
         selectedUnit.InitiatePieceMovement();
         selectionVisual.gameObject.SetActive(true);
-        healthVisual.gameObject.SetActive(false);
-        missingHealthVisual.gameObject.SetActive(false);
-        healthVisual.gameObject.SetActive(false);
+        //healthVisual.gameObject.SetActive(false);
+        //healthVisual3.gameObject.SetActive(false);
+        //healthVisual2.gameObject.SetActive(false);
 
 
 
@@ -34,9 +34,9 @@ public class ActionBar : Singleton<ActionBar>
     {
         selectedUnit.InitiatePieceAttack();
         selectionVisual.gameObject.SetActive(true);
-        healthVisual.gameObject.SetActive(false);
-        missingHealthVisual.gameObject.SetActive(false);
-        healthVisual.gameObject.SetActive(false);
+        //healthVisual.gameObject.SetActive(false);
+        //healthVisual3.gameObject.SetActive(false);
+        //healthVisual2.gameObject.SetActive(false);
 
 
     }
@@ -45,9 +45,9 @@ public class ActionBar : Singleton<ActionBar>
     {
         selectedUnit.InitiateMissileAttack();
         selectionVisual.gameObject.SetActive(true);
-        healthVisual.gameObject.SetActive(false);
-        missingHealthVisual.gameObject.SetActive(false);
-        healthVisual.gameObject.SetActive(false);
+        //healthVisual.gameObject.SetActive(false);
+        //healthVisual3.gameObject.SetActive(false);
+        //healthVisual2.gameObject.SetActive(false);
 
 
 
@@ -63,18 +63,48 @@ public class ActionBar : Singleton<ActionBar>
         selectedUnit = unit;
         selectionVisual.gameObject.SetActive(true); 
         selectionVisual.position = (Vector3)unit.Position + (Vector3)Vector2.one*.5f;
-        if (selectedUnit.Health >0)
+        if (selectedUnit.Health == 3)
         {
             healthVisual.gameObject.SetActive(true);
             healthVisual2.gameObject.SetActive(true);
-            missingHealthVisual.gameObject.SetActive(true);
-
-            healthVisual.position = (Vector3)unit.Position + (Vector3)Vector2.one * 1.3f + (Vector3)Vector2.right * -1.2f;
-            healthVisual2.position = (Vector3)unit.Position + (Vector3)Vector2.one * 1.3f + (Vector3)Vector2.right * -1f;
-            missingHealthVisual.position = (Vector3)unit.Position + (Vector3)Vector2.one * 1.3f + (Vector3)Vector2.right * -.5f;
-
-
+            healthVisual3.gameObject.SetActive(true);
         }
+        if (selectedUnit.Health == 2)
+        {
+            healthVisual.gameObject.SetActive(true);
+            healthVisual2.gameObject.SetActive(true);
+            //healthVisual3.gameObject.SetActive(true);
+        }
+        if (selectedUnit.Health == 1)
+        {
+            healthVisual.gameObject.SetActive(true);
+            //healthVisual2.gameObject.SetActive(true);
+            //healthVisual3.gameObject.SetActive(true);
+        }
+    }
+    public void OnSelectedEnemyUnit(UnitControl unit)
+    {
+        selectedUnit = unit;
+        selectionVisual.gameObject.SetActive(false);
+        if (selectedUnit.Health == 3)
+        {
+            healthVisual.gameObject.SetActive(true);
+            healthVisual2.gameObject.SetActive(true);
+            healthVisual3.gameObject.SetActive(true);
+        }
+        if (selectedUnit.Health == 2)
+        {
+            healthVisual.gameObject.SetActive(true);
+            healthVisual2.gameObject.SetActive(true);
+            //healthVisual3.gameObject.SetActive(true);
+        }
+        if (selectedUnit.Health == 1)
+        {
+            healthVisual.gameObject.SetActive(true);
+            //healthVisual2.gameObject.SetActive(true);
+            //healthVisual3.gameObject.SetActive(true);
+        }
+        selectedUnit = null;
     }
 
     public void OnDeselectPiece()
@@ -83,7 +113,7 @@ public class ActionBar : Singleton<ActionBar>
         //buttonPanel.SetActive(false);      only makes the move button dissappear?
         selectionVisual.gameObject.SetActive(false);
         healthVisual.gameObject.SetActive(false);
-        missingHealthVisual.gameObject.SetActive(false);
+        healthVisual3.gameObject.SetActive(false);
         healthVisual.gameObject.SetActive(false);
 
 
@@ -94,8 +124,8 @@ public class ActionBar : Singleton<ActionBar>
     {
         selectionVisual.gameObject.SetActive(false);
         healthVisual.gameObject.SetActive(false);
-        missingHealthVisual.gameObject.SetActive(false);
-        healthVisual.gameObject.SetActive(false);
+        healthVisual3.gameObject.SetActive(false);
+        healthVisual2.gameObject.SetActive(false);
 
 
     }
