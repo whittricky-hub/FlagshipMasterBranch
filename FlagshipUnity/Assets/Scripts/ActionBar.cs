@@ -13,6 +13,7 @@ public class ActionBar : Singleton<ActionBar>
     public Transform healthVisual;
     public Transform healthVisual2;
     public Transform healthVisual3;
+    public Transform BrokenShipVisual;
     public UnitControl SelectedUnit => selectedUnit; //property - has get permissions only
 
 
