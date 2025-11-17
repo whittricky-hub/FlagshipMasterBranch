@@ -59,11 +59,13 @@ public class GridPlates : Singleton<GridPlates>
         {
 
             var unitsToCompare = platetype == PlateType.ATTACK ? GameManager.Instance.ActivePlayer.aliveUnits : GameManager.Instance.AllLivingUnits; // If attacking, checking/ exclude your units, if not, continue as normal
-            //A unit on a tile about to drawn on is from a differnt team AND the tile about to be drawn is an attack tile, draw anyway
-            //if platetype == attack, go ahead and draw - but don't hurt your own units
-                // can attack empty tiles
+                                                                                                                                                     //A unit on a tile about to drawn on is from a differnt team AND the tile about to be drawn is an attack tile, draw anyway
+                                                                                                                                                     //if platetype == attack, go ahead and draw - but don't hurt your own units
+                                                                                                                                                     // can attack empty tiles
 
 
+            if (position.y <= -5 || position.y>=4 || position.x<=-5 ||position.x>=4)
+                continue;
             if (unitsToCompare.Select(u => u.Position).Contains(position) && platetype != PlateType.MISSILE)
             {
                 continue;

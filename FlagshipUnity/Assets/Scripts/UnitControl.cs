@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Assertions.Must;
 
 /// <summary>
 /// This file is the component that controls all the units of the game.
@@ -96,6 +97,12 @@ public class UnitControl : MonoBehaviour
         }
 
 
+    }
+    public void UnitHealthCheck() // TODO Implement units dying
+    {
+        //if (this.Health <=0)
+            //destory/ gameObject==false
+            //replace it's position with a "buoy"-  an object that isn't on anyones team and takes up the space that the ship destoryed last stood
     }
 
     public void InitiatePieceMovement()
