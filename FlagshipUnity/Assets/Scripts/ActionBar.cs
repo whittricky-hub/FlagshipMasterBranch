@@ -20,9 +20,7 @@ public class ActionBar : Singleton<ActionBar>
     {
         selectedUnit.InitiatePieceMovement();
         selectionVisual.gameObject.SetActive(true);
-        //healthVisual.gameObject.SetActive(false);
-        //healthVisual3.gameObject.SetActive(false);
-        //healthVisual2.gameObject.SetActive(false);
+
 
 
 
@@ -34,9 +32,7 @@ public class ActionBar : Singleton<ActionBar>
     {
         selectedUnit.InitiatePieceAttack();
         selectionVisual.gameObject.SetActive(true);
-        //healthVisual.gameObject.SetActive(false);
-        //healthVisual3.gameObject.SetActive(false);
-        //healthVisual2.gameObject.SetActive(false);
+
 
 
     }
@@ -45,9 +41,7 @@ public class ActionBar : Singleton<ActionBar>
     {
         selectedUnit.InitiateMissileAttack();
         selectionVisual.gameObject.SetActive(true);
-        //healthVisual.gameObject.SetActive(false);
-        //healthVisual3.gameObject.SetActive(false);
-        //healthVisual2.gameObject.SetActive(false);
+
 
 
 
@@ -73,13 +67,11 @@ public class ActionBar : Singleton<ActionBar>
         {
             healthVisual.gameObject.SetActive(true);
             healthVisual2.gameObject.SetActive(true);
-            //healthVisual3.gameObject.SetActive(true);
         }
         if (selectedUnit.Health == 1)
         {
             healthVisual.gameObject.SetActive(true);
-            //healthVisual2.gameObject.SetActive(true);
-            //healthVisual3.gameObject.SetActive(true);
+
         }
     }
     public void OnSelectedEnemyUnit(UnitControl unit)
@@ -96,13 +88,10 @@ public class ActionBar : Singleton<ActionBar>
         {
             healthVisual.gameObject.SetActive(true);
             healthVisual2.gameObject.SetActive(true);
-            //healthVisual3.gameObject.SetActive(true);
         }
         if (selectedUnit.Health == 1)
         {
             healthVisual.gameObject.SetActive(true);
-            //healthVisual2.gameObject.SetActive(true);
-            //healthVisual3.gameObject.SetActive(true);
         }
         selectedUnit = null;
     }

@@ -100,7 +100,9 @@ public class UnitControl : MonoBehaviour
     }
     public void UnitHealthCheck() // TODO Implement units dying
     {
-        //if (this.Health <=0)
+        if (this.Health <=0)
+            this.gameObject.SetActive(false);
+        Debug.Log("A unit should have died");
             //destory/ gameObject==false
             //replace it's position with a "buoy"-  an object that isn't on anyones team and takes up the space that the ship destoryed last stood
     }
@@ -140,6 +142,13 @@ public class UnitControl : MonoBehaviour
         foreach(var livingUnit in GameManager.Instance.AllLivingUnits){
             if(livingUnit.Position == attackPos && livingUnit.UnitLayer == this.UnitLayer && livingUnit.TeamType != this.TeamType ) // checks to see if the position of the ATTACK GridPlate selected, the layer of the attacking unit to the unit being attacked, and the teams of the two units are each the same / not the same in regards to the teams
                 livingUnit.Health -= 1;
+            if (livingUnit.Health <= 0)
+            {
+                livingUnit.gameObject.SetActive(false);
+                Debug.Log("A unit should have died");
+
+            }
+
         }
             
     }
@@ -148,11 +157,19 @@ public class UnitControl : MonoBehaviour
     {
         foreach (var livingUnit in GameManager.Instance.AllLivingUnits)
         {
-            if (livingUnit.Position == attackPos && livingUnit.UnitLayer == this.UnitLayer) // TODO: Fix this from *not* doing friendly fire
+            if (livingUnit.Position == attackPos && livingUnit.UnitLayer == this.UnitLayer)
+            { // TODO: Fix this from *not* doing friendly fire
 
 
                 //explosionRadius.Contains(livingUnit.Position)) //Setting it with the BoardMask
-                livingUnit.Health -=1;     
+                livingUnit.Health -= 1;
+                if (livingUnit.Health <= 0)
+                {
+                    livingUnit.gameObject.SetActive(false);     //TODO Make a 'debris' field and spawn it at that livingUnit's last position
+                    Debug.Log("A unit should have died");
+                }
+
+            }
         }                                   
 
     }
