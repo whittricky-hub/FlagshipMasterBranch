@@ -21,31 +21,18 @@ public class ActionBar : Singleton<ActionBar>
     {
         selectedUnit.InitiatePieceMovement();
         selectionVisual.gameObject.SetActive(true);
-
-
-
-
-
-
     }
 
     public void AttackButton()
     {
         selectedUnit.InitiatePieceAttack();
         selectionVisual.gameObject.SetActive(true);
-
-
-
     }
 
     public void MissileButton()
     {
         selectedUnit.InitiateMissileAttack();
         selectionVisual.gameObject.SetActive(true);
-
-
-
-
     }
 
     /// <summary>

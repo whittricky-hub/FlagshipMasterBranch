@@ -45,7 +45,7 @@ public class UnitControl : MonoBehaviour
     private Vector3Int position;     // will be referenced with the getter and setter
                                      // when you edit the property, it will transform the actually position of the unit
     public int Team { get; set; } // Captial for properties
-    public enum Teams { GOOD = 0, BAD = 1};
+    public enum Teams { GOOD = 0, BAD = 1, NEUTRAL=2};
     public Teams TeamType;
 
     // layers: 0 for sea level/ boats, -1 for subs/ underwater, +1 for sky/ planes 
@@ -81,7 +81,7 @@ public class UnitControl : MonoBehaviour
 
     private void OnMouseUp() 
     {
-
+        ActionBar.Instance.OnDeselectPiece();
         //if (interactionLocked)
         //    return; // ignore clicks while in movement/attack selection mode
 
@@ -191,6 +191,7 @@ public class UnitControl : MonoBehaviour
 
         mycollider = GetComponent<Collider2D>();
         mycollider.enabled = true;
+        //new gameObject Boat
 
 
     }

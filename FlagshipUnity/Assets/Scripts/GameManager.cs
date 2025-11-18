@@ -30,7 +30,7 @@ public class GameManager : Singleton<GameManager>       //this end part makes th
     public void ProgressTurn()
     {
        activePlayerIndex++;
-        if (activePlayerIndex >= players.Length)
+        if (activePlayerIndex >= 2)
             activePlayerIndex = 0;          //works the same way as before, but allows future changes
     }
 
