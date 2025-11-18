@@ -39,7 +39,7 @@ public class ActionBar : Singleton<ActionBar>
     /// Shows the the actions from the actionBar for that specific piece
     /// </summary>
     /// <param name="piece"></param>
-    public void OnSelectUnit(UnitControl unit)
+    public void OnSelectUnit(UnitControl unit)      //TODO Add indicator of whose turn it is and what unit is selected
     {
         //buttonPanel.SetActive(true);
         selectedUnit = unit;

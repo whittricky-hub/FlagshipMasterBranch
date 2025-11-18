@@ -103,9 +103,17 @@ public class UnitControl : MonoBehaviour
         if (this.Health <=0)
             this.gameObject.SetActive(false);
         Debug.Log("A unit should have died");
-            //destory/ gameObject==false
-            //replace it's position with a "buoy"-  an object that isn't on anyones team and takes up the space that the ship destoryed last stood
+            //replace it's position with a boey
+                //if the unit was on SKY plane put it on the plane belwo but only if there isn't a unit already there
+        //This would call the new script that spawns items
     }
+
+    //New script - prob singleton, attach prefabs (enum for boey, missle, ...)
+    //Allows spawning of units, missile, etc.
+    //has method that takes in vector3int for position, enum for what to spawn
+
+    //Missile control scirpt that handles the beahvior of missiles and also counts how many turns it takes to deal it's damage
+        //will have to figure out how to give it it's own grid plates that don't dissapear whenever grid plates are cleared
 
     public void InitiatePieceMovement()
     {
