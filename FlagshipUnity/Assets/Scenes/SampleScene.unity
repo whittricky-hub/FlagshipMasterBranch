@@ -235,7 +235,7 @@ PrefabInstance:
     - target: {fileID: 468597369330217608, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 3958042542496031103, guid: 0148cae2df422c643868d1fa0504abbe, type: 3}
+      objectReference: {fileID: -90164406214517662, guid: 558d3ee56fd1b994ea8744cb81de32b2, type: 3}
     - target: {fileID: 1503342439182689041, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.5
@@ -281,8 +281,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5704255393910373299, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
+      propertyPath: Health
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5704255393910373299, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: UnitLayer
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5704255393910373299, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: position.x
@@ -454,19 +458,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6237581188130097315, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.35
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 6237581188130097315, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.35
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 6237581188130097315, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.35
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 8953608011714707030, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_Name
-      value: Boat (2)
+      value: AllyAirplane
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -489,7 +493,7 @@ PrefabInstance:
     - target: {fileID: 468597369330217608, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 3958042542496031103, guid: 0148cae2df422c643868d1fa0504abbe, type: 3}
+      objectReference: {fileID: -6896248625364500365, guid: 7c0812905f4fb9e49b85d813f792d6b8, type: 3}
     - target: {fileID: 1503342439182689041, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.5
@@ -688,19 +692,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6237581188130097315, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.35
+      value: 0.42
       objectReference: {fileID: 0}
     - target: {fileID: 6237581188130097315, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.35
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 6237581188130097315, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.35
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6237581188130097315, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8953608011714707030, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_Name
-      value: Boat (1)
+      value: AllySubmarine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -961,7 +969,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1503342439182689041, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.5
+      value: -1.5
       objectReference: {fileID: 0}
     - target: {fileID: 1503342439182689041, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1001,7 +1009,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5704255393910373299, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: Health
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5704255393910373299, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: TeamType
@@ -1017,7 +1025,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5704255393910373299, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: position.y
-      value: 1
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 5704255393910373299, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: position.z
@@ -1909,7 +1917,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8953608011714707030, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_Name
-      value: EnemyBoat (1)
+      value: EnemyBoat (2)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2141,7 +2149,7 @@ Transform:
   m_GameObject: {fileID: 363210717}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.94946, y: -4.04956, z: 0}
+  m_LocalPosition: {x: 3.54, y: -4.03956, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2309,7 +2317,7 @@ PrefabInstance:
       objectReference: {fileID: 3958042542496031103, guid: 0148cae2df422c643868d1fa0504abbe, type: 3}
     - target: {fileID: 1503342439182689041, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.5
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 1503342439182689041, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2348,12 +2356,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5704255393910373299, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
+      propertyPath: Health
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5704255393910373299, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: UnitLayer
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5704255393910373299, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: position.x
-      value: -2
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5704255393910373299, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: position.y
@@ -3201,7 +3213,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8953608011714707030, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_Name
-      value: Boat (3)
+      value: AllyBoat (2)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3381,7 +3393,7 @@ PrefabInstance:
     - target: {fileID: 468597369330217608, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -6593126336173141984, guid: 817f81c189e0de548b6266abe53e9cbe, type: 3}
+      objectReference: {fileID: -697676837314966826, guid: 33e2442ee99e904439dd6cf92c8562b3, type: 3}
     - target: {fileID: 1503342439182689041, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
@@ -4324,15 +4336,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6237581188130097315, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.35
+      value: 0.42
       objectReference: {fileID: 0}
     - target: {fileID: 6237581188130097315, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.35
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 6237581188130097315, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.35
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6237581188130097315, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8953608011714707030, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_Name
@@ -4497,6 +4513,38 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 843685164}
   m_CullTransparentMesh: 1
+--- !u!1 &897147565
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 897147566}
+  m_Layer: 0
+  m_Name: Hazards
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &897147566
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 897147565}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.81229, y: -0.09296, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1449210831}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &969847237
 GameObject:
   m_ObjectHideFlags: 0
@@ -5113,7 +5161,7 @@ Transform:
   m_GameObject: {fileID: 1335321539}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.51946, y: -4.04956, z: 0}
+  m_LocalPosition: {x: 3.98, y: -4.03956, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5128,7 +5176,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1449210831}
-  - component: {fileID: 1449210830}
+  - component: {fileID: 1449210832}
   - component: {fileID: 1449210829}
   m_Layer: 0
   m_Name: Boey
@@ -5183,7 +5231,23 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &1449210830
+--- !u!4 &1449210831
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1449210828}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.31229, y: 0.59296, z: -0.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1633161103}
+  m_Father: {fileID: 897147566}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1449210832
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5202,35 +5266,19 @@ MonoBehaviour:
   attackablePositions:
     rows: 4
     cols: 4
-    values: 00000000000000000000000000000000
+    values: 
   missiablePositions:
     rows: 4
     cols: 4
-    values: 00000000000000000000000000000000
+    values: 
   explosionRadius:
     rows: 4
     cols: 4
-    values: 00000000000000000000000000000000
-  position: {x: -3, y: -1, z: 0}
+    values: 
+  position: {x: 0, y: 0, z: 0}
   TeamType: 2
   UnitLayer: 0
-  Health: 2
---- !u!4 &1449210831
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1449210828}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.5, y: -0.5, z: -0.1}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1633161103}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  Health: 3
 --- !u!1 &1486011026
 GameObject:
   m_ObjectHideFlags: 0
@@ -6298,7 +6346,7 @@ PrefabInstance:
     - target: {fileID: 468597369330217608, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -6593126336173141984, guid: 817f81c189e0de548b6266abe53e9cbe, type: 3}
+      objectReference: {fileID: -7195454036202744431, guid: 6ad7b6645a867e642908fe3da9987404, type: 3}
     - target: {fileID: 1503342439182689041, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.5
@@ -6477,15 +6525,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6237581188130097315, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.35
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 6237581188130097315, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.35
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 6237581188130097315, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.35
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 8953608011714707030, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_Name
@@ -7315,7 +7363,7 @@ MonoBehaviour:
     deadUnits: []
     <Name>k__BackingField: Player2
   - aliveUnits:
-    - {fileID: 1449210830}
+    - {fileID: 1449210832}
     deadUnits: []
     <Name>k__BackingField: Player2
 --- !u!4 &2133537591
@@ -7667,7 +7715,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8953608011714707030, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_Name
-      value: Boat
+      value: AllyBoat
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7687,4 +7735,4 @@ SceneRoots:
   - {fileID: 555104232}
   - {fileID: 1247429085}
   - {fileID: 650211400}
-  - {fileID: 1449210831}
+  - {fileID: 897147566}

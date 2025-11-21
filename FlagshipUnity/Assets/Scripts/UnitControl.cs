@@ -100,8 +100,14 @@ public class UnitControl : MonoBehaviour
     }
     public void UnitHealthCheck() // TODO Implement units dying
     {
-        if (this.Health <=0)
+        if (this.Health <= 0)
+        {
             this.gameObject.SetActive(false);
+            if (this.UnitLayer == LayerType.SEA_LEVEL)
+                SpawnControl.Instance.SpawnBoey(this.position);
+
+        }
+            
         Debug.Log("A unit should have died");
             //replace it's position with a boey
                 //if the unit was on SKY plane put it on the plane belwo but only if there isn't a unit already there
