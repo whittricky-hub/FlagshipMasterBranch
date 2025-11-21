@@ -51,7 +51,7 @@ public class GridPlates : Singleton<GridPlates>
     public void DrawPlates(PlateType platetype, IEnumerable<Vector3Int> positions) 
     {
         tilemap.ClearAllTiles();
-        UnitSelected.Invoke(); // When gridPlates are spawned, disable the colliders for the units
+        UnitSelected?.Invoke(); // When gridPlates are spawned, disable the colliders for the units
 
         
 
@@ -65,7 +65,7 @@ public class GridPlates : Singleton<GridPlates>
 
             if (position.y <= -5 || position.y>=4 || position.x<=-5 ||position.x>=4)
                 continue;
-            if (unitsToCompare.Select(u => u.Position).Contains(position) && platetype != PlateType.MISSILE)
+            if (unitsToCompare.Where(u => u.Position).Contains(position) && platetype != PlateType.MISSILE)
             {
                 continue;
             }

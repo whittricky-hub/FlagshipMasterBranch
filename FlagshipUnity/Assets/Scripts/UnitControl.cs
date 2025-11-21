@@ -81,6 +81,8 @@ public class UnitControl : MonoBehaviour
 
     private void OnMouseUp() 
     {
+
+
         ActionBar.Instance.OnDeselectPiece();
         //if (interactionLocked)
         //    return; // ignore clicks while in movement/attack selection mode
@@ -100,12 +102,23 @@ public class UnitControl : MonoBehaviour
     }
     public void OnUnitDeath(UnitControl unit) // TODO Implement units dying
     {
-       
+        GridPlates.Instance.UnitSelected -= unit.OnAUnitSelected;
+        GridPlates.Instance.UnitDeselected -= unit.OnAUnitDeselected;
+
+        GameManager.Instance.players[unit.Team].aliveUnits.Remove(unit);
+
+
+        if (unit.UnitLayer == LayerType.SEA_LEVEL)
+            SpawnControl.Instance.SpawnBooey(unit.Position);
+
+        Destroy(unit.gameObject);
+
+        Debug.Log($"Unit {unit.name} died. Booey spawned at {unit.Position}");
         //if (unit.UnitLayer == LayerType.SEA_LEVEL)
         //    SpawnControl.Instance.SpawnBooey(this.position);
-        
-        unit.gameObject.SetActive(false);
-        Debug.Log("A unit should have died");
+
+        //unit.gameObject.SetActive(false);
+        //Debug.Log("A unit should have died");
             //replace it's position with a boey
                 //if the unit was on SKY plane put it on the plane belwo but only if there isn't a unit already there
     }
@@ -150,6 +163,8 @@ public class UnitControl : MonoBehaviour
     public void AttackSelectedPosition(Vector3Int attackPos)
     {
         foreach(var livingUnit in GameManager.Instance.AllLivingUnits){
+            if (livingUnit == null)
+                continue;
             if(livingUnit.Position == attackPos && livingUnit.UnitLayer == this.UnitLayer && livingUnit.TeamType != this.TeamType ) // checks to see if the position of the ATTACK GridPlate selected, the layer of the attacking unit to the unit being attacked, and the teams of the two units are each the same / not the same in regards to the teams
                 livingUnit.Health -= 1;
             if (livingUnit.Health <= 0)
@@ -204,26 +219,37 @@ public class UnitControl : MonoBehaviour
 
 
     }
-    void OnDrawGizmos()
-    {
-        if (mycollider == null)
-            mycollider = GetComponent<Collider2D>();
+    //void OnDrawGizmos()
+    //{
+    //    if (mycollider == null)
+    //        mycollider = GetComponent<Collider2D>();
 
-        if (mycollider != null)
+    //    if (mycollider != null)
+    //    {
+    //        Gizmos.color = Color.green;
+    //        Gizmos.DrawWireCube(mycollider.bounds.center, mycollider.bounds.size);
+    //    }
+    //}
+
+
+
+    private void OnDestroy()
+    {
+        GridPlates.Instance.UnitSelected -= OnAUnitSelected;
+        GridPlates.Instance.UnitDeselected -= OnAUnitDeselected;
+
+    }
+
+    private void OnDisable()
+    {
+
+        if (GridPlates.Instance != null)
         {
-            Gizmos.color = Color.green;
-            Gizmos.DrawWireCube(mycollider.bounds.center, mycollider.bounds.size);
+            GridPlates.Instance.UnitSelected -= OnAUnitSelected;
+            GridPlates.Instance.UnitDeselected -= OnAUnitDeselected;
         }
     }
 
-
-
-    //private void OnDestroy()
-    //{
-    //    GridPlates.Instance.UnitSelected -= OnAUnitSelected; 
-    //    GridPlates.Instance.UnitDeselected -= OnAUnitDeselected;
-
-    //}
 
 
     private void OnAUnitSelected() 
