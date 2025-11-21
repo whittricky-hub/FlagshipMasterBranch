@@ -98,20 +98,16 @@ public class UnitControl : MonoBehaviour
 
 
     }
-    public void UnitHealthCheck() // TODO Implement units dying
+    public void OnUnitDeath(UnitControl unit) // TODO Implement units dying
     {
-        if (this.Health <= 0)
-        {
-            this.gameObject.SetActive(false);
-            if (this.UnitLayer == LayerType.SEA_LEVEL)
-                SpawnControl.Instance.SpawnBoey(this.position);
-
-        }
-            
+       
+        //if (unit.UnitLayer == LayerType.SEA_LEVEL)
+        //    SpawnControl.Instance.SpawnBooey(this.position);
+        
+        unit.gameObject.SetActive(false);
         Debug.Log("A unit should have died");
             //replace it's position with a boey
                 //if the unit was on SKY plane put it on the plane belwo but only if there isn't a unit already there
-        //This would call the new script that spawns items
     }
 
     //New script - prob singleton, attach prefabs (enum for boey, missle, ...)
@@ -158,8 +154,7 @@ public class UnitControl : MonoBehaviour
                 livingUnit.Health -= 1;
             if (livingUnit.Health <= 0)
             {
-                livingUnit.gameObject.SetActive(false);
-                Debug.Log("A unit should have died");
+                OnUnitDeath(livingUnit);
 
             }
 
