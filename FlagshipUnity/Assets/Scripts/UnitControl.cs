@@ -47,7 +47,7 @@ public class UnitControl : MonoBehaviour
     public int Team { get; set; } // Captial for properties
     public enum Teams { GOOD = 0, BAD = 1, NEUTRAL=2};
     public Teams TeamType;
-
+    
     // layers: 0 for sea level/ boats, -1 for subs/ underwater, +1 for sky/ planes 
 
     //public const int SEA_LEVEL = 0;
@@ -110,8 +110,11 @@ public class UnitControl : MonoBehaviour
 
         GameManager.Instance.players[unit.Team].aliveUnits.Remove(unit);
 
-
-        if (unit.UnitLayer == LayerType.SEA_LEVEL)
+        if (unit.Team >= 0)
+            GameManager.Instance.players[unit.Team].aliveUnits.Remove(unit);
+        else
+            GameManager.Instance.neutralUnits.Remove(unit);
+        if (unit.UnitLayer == LayerType.SEA_LEVEL && unit.TeamType != Teams.NEUTRAL)
             SpawnControl.Instance.SpawnBooey(unit.Position);
 
         Destroy(unit.gameObject);

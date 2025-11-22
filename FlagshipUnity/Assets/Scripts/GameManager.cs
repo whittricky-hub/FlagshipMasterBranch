@@ -19,9 +19,14 @@ public class GameManager : Singleton<GameManager>       //this end part makes th
     //turns - always 2 players, but the players may take multiple actions during one turn
 
     //Select is getting a list of every unit for every player - select many merges them all together into one list
-    public IEnumerable<UnitControl> AllLivingUnits=>players.Select(p=>p.aliveUnits).SelectMany(u=>u);
+    public List<UnitControl> neutralUnits = new List<UnitControl>();
+    //public IEnumerable<UnitControl> AllLivingUnits=>players.Select(p=>p.aliveUnits).SelectMany(u=>u);
+
+    public IEnumerable<UnitControl> AllLivingUnits => players.SelectMany(position => position.aliveUnits).Concat(neutralUnits);
 
     public PlayerState[] players;
+
+
 
     int activePlayerIndex = 0;      //Number to track what player is active
 
