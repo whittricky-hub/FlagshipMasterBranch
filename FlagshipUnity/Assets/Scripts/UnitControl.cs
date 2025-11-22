@@ -57,6 +57,7 @@ public class UnitControl : MonoBehaviour
     //public int layer;
     public enum LayerType { UNDERWATER = -1, SEA_LEVEL = 0, SKY = 1};
     public LayerType UnitLayer;
+    public LayerType CurrentlySelectedLayer = LayerType.SEA_LEVEL;
     
 
 
@@ -86,12 +87,14 @@ public class UnitControl : MonoBehaviour
         ActionBar.Instance.OnDeselectPiece();
         //if (interactionLocked)
         //    return; // ignore clicks while in movement/attack selection mode
-
+        
         if (GameManager.Instance.ActivePlayer.aliveUnits.Contains(this))
         {
             Debug.Log(name); // isn't happening until I change something in unity, such as position?
             ActionBar.Instance.OnSelectUnit(this);  // Selecting the unit you've clicked on
         }
+        
+
         else
         {
             Debug.Log("This unit isn't on your team!");     // TODO: This is fine for now, but do make it so that, later on/ after your done implementing everything and don't need to test stuff out anymore, that this makes it so that you can only control *your* units during your turn
@@ -162,6 +165,8 @@ public class UnitControl : MonoBehaviour
 
     public void AttackSelectedPosition(Vector3Int attackPos)
     {
+        List<UnitControl> unitsToKill = new List<UnitControl>();
+
         foreach(var livingUnit in GameManager.Instance.AllLivingUnits){
             if (livingUnit == null)
                 continue;
@@ -169,11 +174,13 @@ public class UnitControl : MonoBehaviour
                 livingUnit.Health -= 1;
             if (livingUnit.Health <= 0)
             {
-                OnUnitDeath(livingUnit);
+                unitsToKill.Add(livingUnit);
 
             }
 
         }
+        foreach (var u in unitsToKill)
+            OnUnitDeath(u);
             
     }
 
@@ -204,6 +211,7 @@ public class UnitControl : MonoBehaviour
     {
 
         ActionBar.Instance.SetVisualsFalse();
+        //ActionBar.Instance.SeaLevelButton();
         
         //TODO: C1 Z Axis  - Make it so that multiple pieces can only share a tile if their have different z positions
         cam = Camera.main;
@@ -215,7 +223,6 @@ public class UnitControl : MonoBehaviour
 
         mycollider = GetComponent<Collider2D>();
         mycollider.enabled = true;
-        //new gameObject Boat
 
 
     }

@@ -13,66 +13,90 @@ public class ActionBar : Singleton<ActionBar>
     public Transform healthVisual;
     public Transform healthVisual2;
     public Transform healthVisual3;
-    public Transform BrokenShipVisual; // TODO :: Extra, add a end turn and undo button
+    // TODO :: Extra, add a end turn and undo button
     public UnitControl SelectedUnit => selectedUnit; //property - has get permissions only
 
     
     public void MoveButton()
     {
         selectedUnit.InitiatePieceMovement();
-        selectionVisual.gameObject.SetActive(true);
+        selectionVisual.GetComponent<SpriteRenderer>().enabled = true;
     }
 
     public void AttackButton()
     {
         selectedUnit.InitiatePieceAttack();
-        selectionVisual.gameObject.SetActive(true);
+        selectionVisual.GetComponent<SpriteRenderer>().enabled = true;
     }
 
     public void MissileButton()
     {
         selectedUnit.InitiateMissileAttack();
-        selectionVisual.gameObject.SetActive(true);
+        selectionVisual.GetComponent<SpriteRenderer>().enabled = true;
     }
 
     public void SkyButton()
     {
         selectedUnit = null;
-        selectionVisual.gameObject.SetActive(false);
+        selectionVisual.GetComponent<SpriteRenderer>().enabled = false;
         foreach (var livingUnit in GameManager.Instance.AllLivingUnits)
         {
             if (livingUnit.UnitLayer != UnitControl.LayerType.SKY)
-                livingUnit.GetComponent<SpriteRenderer>().enabled = false;
+            {
+                livingUnit.GetComponentInChildren<SpriteRenderer>().enabled = false;
+                livingUnit.GetComponent<BoxCollider2D>().enabled = false;
+            }
+
             else
-                livingUnit.GetComponent<SpriteRenderer>().enabled = true;
+            {
+                livingUnit.GetComponentInChildren<SpriteRenderer>().enabled = true;
+                livingUnit.GetComponent<BoxCollider2D>().enabled = true;
+            }
+
         }
     }
 
     public void SeaLevelButton()
     {
         selectedUnit = null;
-        selectionVisual.gameObject.SetActive(false);
+        selectionVisual.GetComponent<SpriteRenderer>().enabled = false;
 
         foreach (var livingUnit in GameManager.Instance.AllLivingUnits)
         {
             if (livingUnit.UnitLayer != UnitControl.LayerType.SEA_LEVEL)
-                livingUnit.GetComponent<SpriteRenderer>().enabled = false; // TODO - make it so that they are HIDDEN (and cant be clicked on), not full on not active
+            {
+                livingUnit.GetComponentInChildren<SpriteRenderer>().enabled = false;
+                livingUnit.GetComponent<BoxCollider2D>().enabled = false;
+            }
+
+            // TODO - make it so that they are HIDDEN (and cant be clicked on), not full on not active
             else
-                livingUnit.GetComponent<SpriteRenderer>().enabled = true;
+            {
+                livingUnit.GetComponentInChildren<SpriteRenderer>().enabled = true;
+                livingUnit.GetComponent<BoxCollider2D>().enabled = true;
+            }
+
         }
     }
 
     public void UnderwaterButton()
     {
         selectedUnit = null;
-        selectionVisual.gameObject.SetActive(false);
+        selectionVisual.GetComponent<SpriteRenderer>().enabled = false;
 
         foreach (var livingUnit in GameManager.Instance.AllLivingUnits)
         {
             if (livingUnit.UnitLayer != UnitControl.LayerType.UNDERWATER)
-                livingUnit.GetComponent<SpriteRenderer>().enabled = false;
+            {
+                livingUnit.GetComponentInChildren<SpriteRenderer>().enabled = false;
+                livingUnit.GetComponent<BoxCollider2D>().enabled = false;
+            }
             else
-                livingUnit.GetComponent<SpriteRenderer>().enabled = true; ;
+            {
+                livingUnit.GetComponentInChildren<SpriteRenderer>().enabled = true;
+                livingUnit.GetComponent<BoxCollider2D>().enabled = true;
+            }
+
         }
     }
 
@@ -84,43 +108,43 @@ public class ActionBar : Singleton<ActionBar>
     {
         //buttonPanel.SetActive(true);
         selectedUnit = unit;
-        selectionVisual.gameObject.SetActive(true); 
+        selectionVisual.GetComponent<SpriteRenderer>().enabled = true;
         selectionVisual.position = (Vector3)unit.Position + (Vector3)Vector2.one*.5f;
         if (selectedUnit.Health == 3)
         {
-            healthVisual.gameObject.SetActive(true);
-            healthVisual2.gameObject.SetActive(true);
-            healthVisual3.gameObject.SetActive(true);
+            healthVisual.GetComponent<SpriteRenderer>().enabled = (true);
+            healthVisual2.GetComponent<SpriteRenderer>().enabled = (true);
+            healthVisual3.GetComponent<SpriteRenderer>().enabled = (true);
         }
         if (selectedUnit.Health == 2)
         {
-            healthVisual.gameObject.SetActive(true);
-            healthVisual2.gameObject.SetActive(true);
+            healthVisual.GetComponent<SpriteRenderer>().enabled = (true);
+            healthVisual2.GetComponent<SpriteRenderer>().enabled = (true);
         }
         if (selectedUnit.Health == 1)
         {
-            healthVisual.gameObject.SetActive(true);
+            healthVisual.GetComponent<SpriteRenderer>().enabled = (true);
 
         }
     }
     public void OnSelectedEnemyUnit(UnitControl unit)
     {
         selectedUnit = unit;
-        selectionVisual.gameObject.SetActive(false);
+        selectionVisual.GetComponent<SpriteRenderer>().enabled = false;
         if (selectedUnit.Health == 3)
         {
-            healthVisual.gameObject.SetActive(true);
-            healthVisual2.gameObject.SetActive(true);
-            healthVisual3.gameObject.SetActive(true);
+            healthVisual.GetComponent<SpriteRenderer>().enabled = (true);
+            healthVisual2.GetComponent<SpriteRenderer>().enabled = (true);
+            healthVisual3.GetComponent<SpriteRenderer>().enabled = (true);
         }
         if (selectedUnit.Health == 2)
         {
-            healthVisual.gameObject.SetActive(true);
-            healthVisual2.gameObject.SetActive(true);
+            healthVisual.GetComponent<SpriteRenderer>().enabled = (true);
+            healthVisual2.GetComponent<SpriteRenderer>().enabled = (true);
         }
         if (selectedUnit.Health == 1)
         {
-            healthVisual.gameObject.SetActive(true);
+            healthVisual.GetComponent<SpriteRenderer>().enabled = (true);
         }
         selectedUnit = null;
     }
@@ -129,10 +153,10 @@ public class ActionBar : Singleton<ActionBar>
     {
         //make button panel disappear
         //buttonPanel.SetActive(false);      only makes the move button dissappear?
-        selectionVisual.gameObject.SetActive(false);
-        healthVisual.gameObject.SetActive(false);
-        healthVisual3.gameObject.SetActive(false);
-        healthVisual.gameObject.SetActive(false);
+        selectionVisual.GetComponent<SpriteRenderer>().enabled = false;
+        healthVisual.GetComponent<SpriteRenderer>().enabled = (true);
+        healthVisual3.GetComponent<SpriteRenderer>().enabled = (false);
+        healthVisual.GetComponent<SpriteRenderer>().enabled = (false);
 
 
         selectedUnit = null;
@@ -140,10 +164,10 @@ public class ActionBar : Singleton<ActionBar>
     }
     public void SetVisualsFalse() 
     {
-        selectionVisual.gameObject.SetActive(false);
-        healthVisual.gameObject.SetActive(false);
-        healthVisual3.gameObject.SetActive(false);
-        healthVisual2.gameObject.SetActive(false);
+        selectionVisual.GetComponent<SpriteRenderer>().enabled = false;
+        healthVisual.GetComponent<SpriteRenderer>().enabled =(false);
+        healthVisual3.GetComponent<SpriteRenderer>().enabled = (false);
+        healthVisual2.GetComponent<SpriteRenderer>().enabled = (false);
 
 
     }
