@@ -24,12 +24,18 @@ public class GameManager : Singleton<GameManager>       //this end part makes th
     public PlayerState[] players;
 
     int activePlayerIndex = 0;      //Number to track what player is active
-    
+
+    int actionsTaken = 0;
     public PlayerState ActivePlayer => players[activePlayerIndex]; //implements the get function - lambda expression
 
     public void ProgressTurn()
     {
-       activePlayerIndex++;
+        actionsTaken++; //TODO Display how manys actions you have left for your turn
+        if (actionsTaken == 2)
+        {
+            activePlayerIndex++; //TODO Display who's turn it is
+            actionsTaken = 0;
+        }
         if (activePlayerIndex >= 2)
             activePlayerIndex = 0;          //works the same way as before, but allows future changes
     }

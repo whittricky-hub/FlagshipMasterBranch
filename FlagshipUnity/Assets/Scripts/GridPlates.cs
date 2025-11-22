@@ -63,7 +63,7 @@ public class GridPlates : Singleton<GridPlates>
                                                                                                                                                      //if platetype == attack, go ahead and draw - but don't hurt your own units
                                                                                                                                                      // can attack empty tiles
 
-            if (position.y <= -5 || position.y>=4 || position.x<=-5 ||position.x>=4)
+            if (position.y <= -5 || position.y>=4 || position.x<=-5 ||position.x>=4) // checking for the grid border
                 continue;
             if (unitsToCompare.Where(u => u != null).Select(u => u.Position).Contains(position) && platetype != PlateType.MISSILE)
             {

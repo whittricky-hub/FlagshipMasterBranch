@@ -13,10 +13,10 @@ public class ActionBar : Singleton<ActionBar>
     public Transform healthVisual;
     public Transform healthVisual2;
     public Transform healthVisual3;
-    public Transform BrokenShipVisual;
+    public Transform BrokenShipVisual; // TODO :: Extra, add a end turn and undo button
     public UnitControl SelectedUnit => selectedUnit; //property - has get permissions only
 
-
+    
     public void MoveButton()
     {
         selectedUnit.InitiatePieceMovement();
@@ -33,6 +33,47 @@ public class ActionBar : Singleton<ActionBar>
     {
         selectedUnit.InitiateMissileAttack();
         selectionVisual.gameObject.SetActive(true);
+    }
+
+    public void SkyButton()
+    {
+        selectedUnit = null;
+        selectionVisual.gameObject.SetActive(false);
+        foreach (var livingUnit in GameManager.Instance.AllLivingUnits)
+        {
+            if (livingUnit.UnitLayer != UnitControl.LayerType.SKY)
+                livingUnit.GetComponent<SpriteRenderer>().enabled = false;
+            else
+                livingUnit.GetComponent<SpriteRenderer>().enabled = true;
+        }
+    }
+
+    public void SeaLevelButton()
+    {
+        selectedUnit = null;
+        selectionVisual.gameObject.SetActive(false);
+
+        foreach (var livingUnit in GameManager.Instance.AllLivingUnits)
+        {
+            if (livingUnit.UnitLayer != UnitControl.LayerType.SEA_LEVEL)
+                livingUnit.GetComponent<SpriteRenderer>().enabled = false; // TODO - make it so that they are HIDDEN (and cant be clicked on), not full on not active
+            else
+                livingUnit.GetComponent<SpriteRenderer>().enabled = true;
+        }
+    }
+
+    public void UnderwaterButton()
+    {
+        selectedUnit = null;
+        selectionVisual.gameObject.SetActive(false);
+
+        foreach (var livingUnit in GameManager.Instance.AllLivingUnits)
+        {
+            if (livingUnit.UnitLayer != UnitControl.LayerType.UNDERWATER)
+                livingUnit.GetComponent<SpriteRenderer>().enabled = false;
+            else
+                livingUnit.GetComponent<SpriteRenderer>().enabled = true; ;
+        }
     }
 
     /// <summary>

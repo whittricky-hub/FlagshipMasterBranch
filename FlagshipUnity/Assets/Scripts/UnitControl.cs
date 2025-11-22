@@ -148,7 +148,7 @@ public class UnitControl : MonoBehaviour
     {
 
         OnAUnitSelected();
-        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackablePositions.CenterPosition(Position));
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackablePositions.CenterPosition(Position)); //TODO Make it so it checks if other units are on the same layer or not - if not, they can spawn a grid plate there
 
 
     }
