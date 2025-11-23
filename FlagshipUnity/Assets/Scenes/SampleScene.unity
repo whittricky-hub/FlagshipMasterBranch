@@ -1235,7 +1235,6 @@ MonoBehaviour:
   healthVisual: {fileID: 363210719}
   healthVisual2: {fileID: 1848910345}
   healthVisual3: {fileID: 1335321541}
-  BrokenShipVisual: {fileID: 0}
 --- !u!1001 &298381929
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5964,7 +5963,7 @@ PrefabInstance:
     - target: {fileID: 468597369330217608, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -6593126336173141984, guid: 817f81c189e0de548b6266abe53e9cbe, type: 3}
+      objectReference: {fileID: 3063828494532039716, guid: 44c33c1ad610f2b42841ec08300cd4dd, type: 3}
     - target: {fileID: 1503342439182689041, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.5
@@ -8098,6 +8097,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 248d842d4b060ec459a17538e1598899, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  neutralUnits: []
   players:
   - aliveUnits:
     - {fileID: 1027955873}
@@ -8143,7 +8143,7 @@ PrefabInstance:
     - target: {fileID: 468597369330217608, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 3958042542496031103, guid: 0148cae2df422c643868d1fa0504abbe, type: 3}
+      objectReference: {fileID: -1337622236635880339, guid: bf207a15e86645c4195ff5856689b072, type: 3}
     - target: {fileID: 468597369330217608, guid: 0c59744a3478f094eaff9e09cc44d845, type: 3}
       propertyPath: m_Enabled
       value: 1
