@@ -21,7 +21,7 @@ public class GridPlates : Singleton<GridPlates>
     Camera cam;
 
     public enum PlateType {MOVE, ATTACK, MISSILE }; //TODO: Add a Missile type and a tile in the Pallet Manager
-    // TODO: Gotta make it so that there's more space on the board - and that all of the moveable spaces are within a set 'board'
+    // TODO: Show the bounds and indivual spaces of the board
 
     public event System.Action UnitSelected;
     public event System.Action UnitDeselected;
@@ -48,7 +48,7 @@ public class GridPlates : Singleton<GridPlates>
     /// </summary>
     /// <param name="platetype"></param>
     /// <param name="positions"></param>
-    public void DrawPlates(PlateType platetype, IEnumerable<Vector3Int> positions) 
+    public void DrawPlates(PlateType platetype, IEnumerable<Vector3Int> positions /*, UnitControl.LayerType layer*/) 
     {
         tilemap.ClearAllTiles();
         UnitSelected?.Invoke(); // When gridPlates are spawned, disable the colliders for the units
@@ -57,15 +57,16 @@ public class GridPlates : Singleton<GridPlates>
 
         foreach (Vector3Int position in positions)
         {
+            
 
             var unitsToCompare = platetype == PlateType.ATTACK ? GameManager.Instance.ActivePlayer.aliveUnits : GameManager.Instance.AllLivingUnits; // If attacking, checking/ exclude your units, if not, continue as normal
                                                                                                                                                      //A unit on a tile about to drawn on is from a differnt team AND the tile about to be drawn is an attack tile, draw anyway
-                                                                                                                                                     //if platetype == attack, go ahead and draw - but don't hurt your own units
+             
                                                                                                                                                      // can attack empty tiles
 
             if (position.y <= -5 || position.y>=4 || position.x<=-5 ||position.x>=4) // checking for the grid border
                 continue;
-            if (unitsToCompare.Where(u => u != null).Select(u => u.Position).Contains(position) && platetype != PlateType.MISSILE)
+            if (unitsToCompare.Where(u => u != null).Select(u => u.Position).Contains(position) && /* unitsToCompare.Select(u => u.UnitLayer) == layer && */ platetype != PlateType.MISSILE)
             {
                 continue;
             }

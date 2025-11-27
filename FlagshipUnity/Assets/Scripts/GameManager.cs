@@ -38,7 +38,7 @@ public class GameManager : Singleton<GameManager>       //this end part makes th
         actionsTaken++; //TODO Display how manys actions you have left for your turn
         if (actionsTaken == 2)
         {
-            activePlayerIndex++; //TODO Display who's turn it is
+            activePlayerIndex++;
             actionsTaken = 0;
         }
         if (activePlayerIndex >= 2)

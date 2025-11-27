@@ -9,6 +9,7 @@ public class ActionBar : Singleton<ActionBar>
     //
     public GameObject buttonPanel;      
     private UnitControl selectedUnit = null;   //field
+    private bool isSelectable = true; // TODO make it so you can't select units that aren't visible from the layer buttons
     public Transform selectionVisual;
     public Transform healthVisual;
     public Transform healthVisual2;
@@ -69,7 +70,6 @@ public class ActionBar : Singleton<ActionBar>
                 livingUnit.GetComponent<BoxCollider2D>().enabled = false;
             }
 
-            // TODO - make it so that they are HIDDEN (and cant be clicked on), not full on not active
             else
             {
                 livingUnit.GetComponentInChildren<SpriteRenderer>().enabled = true;
@@ -107,7 +107,9 @@ public class ActionBar : Singleton<ActionBar>
     public void OnSelectUnit(UnitControl unit)      //TODO Add indicator of whose turn it is and what unit is selected
     {
         //buttonPanel.SetActive(true);
+        //TODO ^^ Have different buttons for different units /  aka, different actions per unit
         selectedUnit = unit;
+        //TODO Set it so that the action bar itself only displays regular text until a unit is selected
         selectionVisual.GetComponent<SpriteRenderer>().enabled = true;
         selectionVisual.position = (Vector3)unit.Position + (Vector3)Vector2.one*.5f;
         if (selectedUnit.Health == 3)
@@ -153,6 +155,7 @@ public class ActionBar : Singleton<ActionBar>
     {
         //make button panel disappear
         //buttonPanel.SetActive(false);      only makes the move button dissappear?
+        //All of the actions from SelectedUnit shall dissappear and only the text saying 'select a unit' shall remain
         selectionVisual.GetComponent<SpriteRenderer>().enabled = false;
         healthVisual.GetComponent<SpriteRenderer>().enabled = (true);
         healthVisual3.GetComponent<SpriteRenderer>().enabled = (false);

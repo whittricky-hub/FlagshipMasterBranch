@@ -25,14 +25,13 @@ public class UnitControl : MonoBehaviour
 
     public BoardMask moveablePositions;
     public BoardMask attackablePositions;
-    //TODO: B1 Top Left Movement Square -  Fix it so that it doesn't always force the top left movement square to be on
     //TODO: Extra1 Fire Emblem Movement - Implement movement so that you need a clear path to your choosen position
     //TODO: C2 Boey Placing - Ships can place boeys
     //TODO: C1 Terrain obstacles - The Grid spawns with however many boeys that are pieces that cannot be moved by either player/ team
     //TODO: Extra2 Subs Anchor Hook - Subs can choose to latch onto a ship above it, forcing both it and the ship to be locked out of movement
 
 
-    //TODO: Give a physical indicator of how much health each unit has
+    
     public BoardMask missiablePositions;
     public BoardMask explosionRadius;
 
@@ -63,12 +62,10 @@ public class UnitControl : MonoBehaviour
 
     public int Health = 3; // placeholder for each of the pieces health / how manys times a single piece can be hit by an attack
 
-    // TODO Add a function where if a unit reaches 0 or less health, it is deleted/ destroyed. removed and it's position is replaced and "debris field" which takes up the space and is otherwise uninteractble
 
     private void OnValidate()
     {
         
-        //TODO: 3 - Have a button that hides / shows certain units depending on what layer you're currently own
         Position = position;      //unity can only access fields, not processes
         //^^ if in unity position is changed, Position will update with it
         if (moveablePositions != null)
@@ -139,7 +136,7 @@ public class UnitControl : MonoBehaviour
     public void InitiatePieceMovement()
     {
         OnAUnitSelected();
-        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, moveablePositions.CenterPosition(Position)); 
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, moveablePositions.CenterPosition(Position) /*, this.UnitLayer*/); 
         
     }
 
@@ -216,7 +213,6 @@ public class UnitControl : MonoBehaviour
         ActionBar.Instance.SetVisualsFalse();
         //ActionBar.Instance.SeaLevelButton();
         
-        //TODO: C1 Z Axis  - Make it so that multiple pieces can only share a tile if their have different z positions
         cam = Camera.main;
 
         GridPlates.Instance.UnitDeselected += OnAUnitDeselected;
