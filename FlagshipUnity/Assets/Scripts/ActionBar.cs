@@ -42,17 +42,8 @@ public class ActionBar : Singleton<ActionBar>
         selectionVisual.GetComponent<SpriteRenderer>().enabled = false;
         foreach (var livingUnit in GameManager.Instance.AllLivingUnits)
         {
-            if (livingUnit.UnitLayer != UnitControl.LayerType.SKY)
-            {
-                livingUnit.GetComponentInChildren<SpriteRenderer>().enabled = false;
-                livingUnit.GetComponent<BoxCollider2D>().enabled = false;
-            }
-
-            else
-            {
-                livingUnit.GetComponentInChildren<SpriteRenderer>().enabled = true;
-                livingUnit.GetComponent<BoxCollider2D>().enabled = true;
-            }
+            livingUnit.setTransparent(livingUnit.UnitLayer != UnitControl.LayerType.SKY);
+            
 
         }
     }
@@ -64,17 +55,9 @@ public class ActionBar : Singleton<ActionBar>
 
         foreach (var livingUnit in GameManager.Instance.AllLivingUnits)
         {
-            if (livingUnit.UnitLayer != UnitControl.LayerType.SEA_LEVEL)
-            {
-                livingUnit.GetComponentInChildren<SpriteRenderer>().enabled = false;
-                livingUnit.GetComponent<BoxCollider2D>().enabled = false;
-            }
+            livingUnit.setTransparent(livingUnit.UnitLayer != UnitControl.LayerType.SEA_LEVEL);
 
-            else
-            {
-                livingUnit.GetComponentInChildren<SpriteRenderer>().enabled = true;
-                livingUnit.GetComponent<BoxCollider2D>().enabled = true;
-            }
+            
 
         }
     }
@@ -86,16 +69,8 @@ public class ActionBar : Singleton<ActionBar>
 
         foreach (var livingUnit in GameManager.Instance.AllLivingUnits)
         {
-            if (livingUnit.UnitLayer != UnitControl.LayerType.UNDERWATER)
-            {
-                livingUnit.GetComponentInChildren<SpriteRenderer>().enabled = false;
-                livingUnit.GetComponent<BoxCollider2D>().enabled = false;
-            }
-            else
-            {
-                livingUnit.GetComponentInChildren<SpriteRenderer>().enabled = true;
-                livingUnit.GetComponent<BoxCollider2D>().enabled = true;
-            }
+            livingUnit.setTransparent(livingUnit.UnitLayer != UnitControl.LayerType.UNDERWATER);
+
 
         }
     }

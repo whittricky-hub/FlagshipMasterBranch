@@ -23,8 +23,8 @@ public class GridPlates : Singleton<GridPlates>
     public enum PlateType {MOVE, ATTACK, MISSILE }; //TODO: Add a Missile type and a tile in the Pallet Manager
     // TODO: Show the bounds and indivual spaces of the board
 
-    public event System.Action UnitSelected;
-    public event System.Action UnitDeselected;
+    public event System.Action UnitPerformingAction;
+    public event System.Action UnitEndingAction;
 
 
 
@@ -36,11 +36,6 @@ public class GridPlates : Singleton<GridPlates>
 
     }
 
-    private void GridPlates_UnitSelected()
-    {
-        throw new System.NotImplementedException();
-
-    }
 
 
     /// <summary>
@@ -48,10 +43,10 @@ public class GridPlates : Singleton<GridPlates>
     /// </summary>
     /// <param name="platetype"></param>
     /// <param name="positions"></param>
-    public void DrawPlates(PlateType platetype, IEnumerable<Vector3Int> positions /*, UnitControl.LayerType layer*/) 
+    public void DrawPlates(PlateType platetype, IEnumerable<Vector3Int> positions) 
     {
         tilemap.ClearAllTiles();
-        UnitSelected?.Invoke(); // When gridPlates are spawned, disable the colliders for the units
+        UnitPerformingAction?.Invoke(); // When gridPlates are spawned, disable the colliders for the units
 
         
 
@@ -59,17 +54,17 @@ public class GridPlates : Singleton<GridPlates>
         {
             
 
-            var unitsToCompare = platetype == PlateType.ATTACK ? GameManager.Instance.ActivePlayer.aliveUnits : GameManager.Instance.AllLivingUnits; // If attacking, checking/ exclude your units, if not, continue as normal
-                                                                                                                                                     //A unit on a tile about to drawn on is from a differnt team AND the tile about to be drawn is an attack tile, draw anyway
+            //var unitsToCompare = platetype == PlateType.ATTACK ? GameManager.Instance.ActivePlayer.aliveUnits : GameManager.Instance.AllLivingUnits; // If attacking, checking/ exclude your units, if not, continue as normal
+            //                                                                                                                                         //A unit on a tile about to drawn on is from a differnt team AND the tile about to be drawn is an attack tile, draw anyway
              
-                                                                                                                                                     // can attack empty tiles
+            //                                                                                                                                         // can attack empty tiles
 
-            if (position.y <= -5 || position.y>=4 || position.x<=-5 ||position.x>=4) // checking for the grid border
-                continue;
-            if (unitsToCompare.Where(u => u != null).Select(u => u.Position).Contains(position) && /* unitsToCompare.Select(u => u.UnitLayer) == layer && */ platetype != PlateType.MISSILE)
-            {
-                continue;
-            }
+            //if (position.y <= -5 || position.y>=4 || position.x<=-5 ||position.x>=4) // checking for the grid border
+            //    continue;
+            //if (unitsToCompare.Where(u => u != null).Select(u => u.Position).Contains(position) &&  platetype != PlateType.MISSILE)
+            //{
+            //    continue;
+            //}
            
             tilemap.SetTile(position,PlateMap(platetype));
         }
@@ -91,10 +86,10 @@ public class GridPlates : Singleton<GridPlates>
     public void OnMouseUp()
     {
         //SetPositionOfBoat(this);
-        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) // if clinking on UI (A button), then don't deselect your current unit
             return;
 
-       Vector3 mouseWorldPosition =cam.ScreenToWorldPoint(Input.mousePosition);
+        Vector3 mouseWorldPosition =cam.ScreenToWorldPoint(Input.mousePosition);
        Vector3Int cellPosition = tilemap.WorldToCell(mouseWorldPosition);        //Grabbing the position of your mouse, and converting it to the cells on the grid
                                                                                  //Debug.Log(var);
 
@@ -134,7 +129,8 @@ public class GridPlates : Singleton<GridPlates>
         ActionBar.Instance.SetVisualsFalse();
         ActionBar.Instance.OnDeselectPiece();
         //TODO: Fix this ^^ activating when clicking on the ActionBar Buttons - and get rid of it in each of the if/ else if statements
-        UnitDeselected.Invoke();
+        Debug.Log("Testo");
+        UnitEndingAction.Invoke();
         tilemap.ClearAllTiles();
     }
 

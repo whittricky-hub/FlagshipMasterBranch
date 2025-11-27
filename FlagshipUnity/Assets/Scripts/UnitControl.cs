@@ -3,6 +3,7 @@ using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Assertions.Must;
+using static GridPlates;
 
 /// <summary>
 /// This file is the component that controls all the units of the game.
@@ -18,6 +19,8 @@ public class UnitControl : MonoBehaviour
 
     private PlayerState owner;
     Camera cam;
+
+    private Color transparentColor = new Color(1f, 1f, 1f, .15f);
 
 
     Collider2D mycollider;
@@ -56,7 +59,11 @@ public class UnitControl : MonoBehaviour
     //public int layer;
     public enum LayerType { UNDERWATER = -1, SEA_LEVEL = 0, SKY = 1};
     public LayerType UnitLayer;
-    public LayerType CurrentlySelectedLayer = LayerType.SEA_LEVEL;
+    //public LayerType CurrentlySelectedLayer = LayerType.SEA_LEVEL;
+
+    private bool isTransparent = false;
+    private bool IsAUnitPerformingAction = false;
+
     
 
 
@@ -74,7 +81,25 @@ public class UnitControl : MonoBehaviour
         }
     }
 
+    public void setTransparent(bool value)
+    {
+        isTransparent = value;
+        checkColliderEnabled();
+        if(value)
+            this.GetComponentInChildren<SpriteRenderer>().color = transparentColor;
+        else
+            this.GetComponentInChildren<SpriteRenderer>().color = Color.white;
 
+        
+
+    }
+
+    private void checkColliderEnabled()
+    {
+        Debug.Log("This is isTransparent = " + isTransparent);
+        Debug.Log("This is IsAUnitPerformingAction = " + IsAUnitPerformingAction);
+        mycollider.enabled = !isTransparent && !IsAUnitPerformingAction;
+    }
 
 
     private void OnMouseUp() 
@@ -102,8 +127,8 @@ public class UnitControl : MonoBehaviour
     }
     public void OnUnitDeath(UnitControl unit) // TODO Implement units dying
     {
-        GridPlates.Instance.UnitSelected -= unit.OnAUnitSelected;
-        GridPlates.Instance.UnitDeselected -= unit.OnAUnitDeselected;
+        GridPlates.Instance.UnitPerformingAction -= unit.OnAUnitPerformingAction;
+        GridPlates.Instance.UnitEndingAction -= unit.OnAUnitEndingAction;
 
         GameManager.Instance.players[unit.Team].aliveUnits.Remove(unit);
 
@@ -135,9 +160,25 @@ public class UnitControl : MonoBehaviour
 
     public void InitiatePieceMovement()
     {
-        OnAUnitSelected();
-        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, moveablePositions.CenterPosition(Position) /*, this.UnitLayer*/); 
+        OnAUnitPerformingAction();
         
+        GridPlates.Instance.DrawPlates(GridPlates.PlateType.MOVE, movementFilterer()); 
+        //filter out all moveablePosition *on that layer* where there is a unit
+    }
+
+    private IEnumerable<Vector3Int> movementFilterer()
+    {
+        var unitsToCompare = GameManager.Instance.AllLivingUnits.Where(u => u.UnitLayer == UnitLayer); //getting all units that match *this* units current layer
+
+        foreach (var pos in moveablePositions.CenterPosition(Position))
+        {
+            if (!unitsToCompare.Where(u => u != null).Select(u => u.Position).Contains(pos))
+                yield return pos;
+
+        }
+
+
+
     }
 
     public void MoveToPosition(Vector3Int pos)
@@ -150,7 +191,7 @@ public class UnitControl : MonoBehaviour
     public void InitiatePieceAttack()
     {
 
-        OnAUnitSelected();
+        OnAUnitPerformingAction();
         GridPlates.Instance.DrawPlates(GridPlates.PlateType.ATTACK, attackablePositions.CenterPosition(Position)); //TODO Make it so it checks if other units are on the same layer or not - if not, they can spawn a grid plate there
 
 
@@ -158,7 +199,7 @@ public class UnitControl : MonoBehaviour
 
     public void InitiateMissileAttack()
     {
-        OnAUnitSelected();
+        OnAUnitPerformingAction();
         GridPlates.Instance.DrawPlates(GridPlates.PlateType.MISSILE, missiablePositions.CenterPosition(Position)); 
     }
 
@@ -215,8 +256,8 @@ public class UnitControl : MonoBehaviour
         
         cam = Camera.main;
 
-        GridPlates.Instance.UnitDeselected += OnAUnitDeselected;
-        GridPlates.Instance.UnitSelected += OnAUnitSelected; // this is an event that all units will be subscribed to
+        GridPlates.Instance.UnitEndingAction += OnAUnitEndingAction;
+        GridPlates.Instance.UnitPerformingAction += OnAUnitPerformingAction; // this is an event that all units will be subscribed to
 
         Position = position;
 
@@ -241,8 +282,8 @@ public class UnitControl : MonoBehaviour
 
     private void OnDestroy()
     {
-        GridPlates.Instance.UnitSelected -= OnAUnitSelected;
-        GridPlates.Instance.UnitDeselected -= OnAUnitDeselected;
+        GridPlates.Instance.UnitPerformingAction -= OnAUnitPerformingAction;
+        GridPlates.Instance.UnitEndingAction -= OnAUnitEndingAction;
 
     }
 
@@ -251,25 +292,30 @@ public class UnitControl : MonoBehaviour
 
         if (GridPlates.Instance != null)
         {
-            GridPlates.Instance.UnitSelected -= OnAUnitSelected;
-            GridPlates.Instance.UnitDeselected -= OnAUnitDeselected;
+            GridPlates.Instance.UnitPerformingAction -= OnAUnitPerformingAction;
+            GridPlates.Instance.UnitEndingAction -= OnAUnitEndingAction;
         }
     }
 
 
 
-    private void OnAUnitSelected() 
+    private void OnAUnitPerformingAction() 
     {
         //disable box collider for all units until an attack or move has taken place - then call UnitDeselect
-        mycollider.enabled = false;
-        
-        
+        IsAUnitPerformingAction = true;
+        checkColliderEnabled();
+
+
+
     }
 
-    public void OnAUnitDeselected()
+    public void OnAUnitEndingAction()
     {
-        mycollider.enabled = true;
+        IsAUnitPerformingAction=false;
+        checkColliderEnabled();
     }
+
+   
 
     // Update is called once per frame
     void Update()
