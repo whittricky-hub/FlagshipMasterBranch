@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="2048"
+   height="2048"
+   viewBox="0 0 541.86742 541.86726"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   sodipodi:docname="HealthIconTemplate.svg"
+   inkscape:export-filename="SampleAllyBoat.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="px"
+     showgrid="true"
+     inkscape:zoom="5.6568543"
+     inkscape:cx="14.760854"
+     inkscape:cy="44.812892"
+     inkscape:window-width="1920"
+     inkscape:window-height="991"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       id="grid1"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="67.733418"
+       spacingy="67.733418"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="true"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <inkscape:path-effect
+       effect="spiro"
+       id="path-effect1"
+       is_visible="true"
+       lpeversion="1" />
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7"
+       width="1.8369374"
+       height="1.8369374"
+       x="3.8397522"
+       y="0.13129592"
+       inkscape:export-filename="EmptyHealth.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-8"
+       width="1.8369374"
+       height="1.8369374"
+       x="5.6939797"
+       y="1.9855243" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-1"
+       width="1.8369374"
+       height="1.8369374"
+       x="7.5482082"
+       y="3.8397522" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-2"
+       width="1.8369374"
+       height="1.8369374"
+       x="9.4024353"
+       y="1.9855243" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-23"
+       width="1.8369374"
+       height="1.8369374"
+       x="11.256664"
+       y="0.13129595" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-85"
+       width="1.8369374"
+       height="1.8369374"
+       x="1.9855239"
+       y="1.9855243" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-9"
+       width="1.8369374"
+       height="1.8369374"
+       x="0.13129568"
+       y="3.8397522" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-4"
+       width="1.8369374"
+       height="1.8369374"
+       x="0.13129568"
+       y="5.6939802" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-3"
+       width="1.8369374"
+       height="1.8369374"
+       x="0.13129568"
+       y="7.5482082" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-87"
+       width="1.8369374"
+       height="1.8369374"
+       x="1.9855239"
+       y="9.4024372" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-93"
+       width="1.8369374"
+       height="1.8369374"
+       x="3.8397522"
+       y="11.256664" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-5"
+       width="1.8369374"
+       height="1.8369374"
+       x="5.6939797"
+       y="13.110892" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-0"
+       width="1.8369374"
+       height="1.8369374"
+       x="7.5482082"
+       y="14.96512" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-50"
+       width="1.8369374"
+       height="1.8369374"
+       x="9.4024353"
+       y="13.110892" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-13"
+       width="1.8369374"
+       height="1.8369374"
+       x="11.256664"
+       y="11.256664" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-46"
+       width="1.8369374"
+       height="1.8369374"
+       x="13.110893"
+       y="9.4024372" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-84"
+       width="1.8369374"
+       height="1.8369374"
+       x="14.96512"
+       y="7.5482082" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-88"
+       width="1.8369374"
+       height="1.8369374"
+       x="14.96512"
+       y="5.6939802" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-59"
+       width="1.8369374"
+       height="1.8369374"
+       x="14.96512"
+       y="3.8397522" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-6"
+       width="1.8369374"
+       height="1.8369374"
+       x="13.110893"
+       y="1.9855243" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-877"
+       width="1.8369374"
+       height="1.8369374"
+       x="22.041895"
+       y="0.77509218" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-8-8"
+       width="1.8369374"
+       height="1.8369374"
+       x="23.896124"
+       y="2.6293206" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-1-3"
+       width="1.8369374"
+       height="1.8369374"
+       x="25.750353"
+       y="4.4835486" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-2-8"
+       width="1.8369374"
+       height="1.8369374"
+       x="27.604578"
+       y="2.6293206" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-23-3"
+       width="1.8369374"
+       height="1.8369374"
+       x="29.458807"
+       y="0.77509218" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-85-7"
+       width="1.8369374"
+       height="1.8369374"
+       x="20.18767"
+       y="2.6293206" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-9-1"
+       width="1.8369374"
+       height="1.8369374"
+       x="18.333441"
+       y="4.4835486" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-4-0"
+       width="1.8369374"
+       height="1.8369374"
+       x="18.333441"
+       y="6.3377767" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-3-7"
+       width="1.8369374"
+       height="1.8369374"
+       x="18.333441"
+       y="8.1920052" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-87-3"
+       width="1.8369374"
+       height="1.8369374"
+       x="20.18767"
+       y="10.046234" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-93-4"
+       width="1.8369374"
+       height="1.8369374"
+       x="22.041895"
+       y="11.900461" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-5-9"
+       width="1.8369374"
+       height="1.8369374"
+       x="23.896124"
+       y="13.754688" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-0-6"
+       width="1.8369374"
+       height="1.8369374"
+       x="25.750353"
+       y="15.608917" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-50-5"
+       width="1.8369374"
+       height="1.8369374"
+       x="27.604578"
+       y="13.754688" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-13-1"
+       width="1.8369374"
+       height="1.8369374"
+       x="29.458807"
+       y="11.900461" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-46-0"
+       width="1.8369374"
+       height="1.8369374"
+       x="31.313036"
+       y="10.046234" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-84-9"
+       width="1.8369374"
+       height="1.8369374"
+       x="33.167263"
+       y="8.1920052" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-88-9"
+       width="1.8369374"
+       height="1.8369374"
+       x="33.167263"
+       y="6.3377767" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-59-6"
+       width="1.8369374"
+       height="1.8369374"
+       x="33.167263"
+       y="4.4835486" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-6-8"
+       width="1.8369374"
+       height="1.8369374"
+       x="31.313036"
+       y="2.6293206" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-92"
+       width="1.8369374"
+       height="1.8369374"
+       x="40.723721"
+       y="0.890194" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-8-5"
+       width="1.8369374"
+       height="1.8369374"
+       x="42.577946"
+       y="2.7444222" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-1-5"
+       width="1.8369374"
+       height="1.8369374"
+       x="44.432175"
+       y="4.5986505" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-2-3"
+       width="1.8369374"
+       height="1.8369374"
+       x="46.286404"
+       y="2.7444222" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-23-33"
+       width="1.8369374"
+       height="1.8369374"
+       x="48.140633"
+       y="0.890194" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-85-74"
+       width="1.8369374"
+       height="1.8369374"
+       x="38.869492"
+       y="2.7444222" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-9-3"
+       width="1.8369374"
+       height="1.8369374"
+       x="37.015263"
+       y="4.5986505" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-4-8"
+       width="1.8369374"
+       height="1.8369374"
+       x="37.015263"
+       y="6.4528785" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-3-0"
+       width="1.8369374"
+       height="1.8369374"
+       x="37.015263"
+       y="8.307106" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-87-8"
+       width="1.8369374"
+       height="1.8369374"
+       x="38.869492"
+       y="10.161335" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-93-8"
+       width="1.8369374"
+       height="1.8369374"
+       x="40.723721"
+       y="12.015562" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-5-0"
+       width="1.8369374"
+       height="1.8369374"
+       x="42.577946"
+       y="13.86979" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-0-68"
+       width="1.8369374"
+       height="1.8369374"
+       x="44.432175"
+       y="15.724017" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-50-1"
+       width="1.8369374"
+       height="1.8369374"
+       x="46.286404"
+       y="13.86979" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-13-9"
+       width="1.8369374"
+       height="1.8369374"
+       x="48.140633"
+       y="12.015562" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-46-8"
+       width="1.8369374"
+       height="1.8369374"
+       x="49.994862"
+       y="10.161335" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-84-97"
+       width="1.8369374"
+       height="1.8369374"
+       x="51.849087"
+       y="8.307106" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-88-2"
+       width="1.8369374"
+       height="1.8369374"
+       x="51.849087"
+       y="6.4528785" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-59-2"
+       width="1.8369374"
+       height="1.8369374"
+       x="51.849087"
+       y="4.5986505" />
+    <rect
+       style="mix-blend-mode:normal;fill:#008000;fill-opacity:1;stroke:#008000;stroke-width:0.262592;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect7-6-82"
+       width="1.8369374"
+       height="1.8369374"
+       x="49.994862"
+       y="2.7444222" />
+  </g>
+</svg>

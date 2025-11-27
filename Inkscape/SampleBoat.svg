@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="2048"
+   height="2048"
+   viewBox="0 0 541.86742 541.86726"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   sodipodi:docname="SampleBoat.svg"
+   inkscape:export-filename="SampleAllyBoat.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="px"
+     showgrid="true"
+     inkscape:zoom="1.8101934"
+     inkscape:cx="92.807763"
+     inkscape:cy="110.76165"
+     inkscape:window-width="1920"
+     inkscape:window-height="991"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       id="grid1"
+       units="px"
+       originx="0"
+       originy="0"
+       spacingx="67.733418"
+       spacingy="67.733418"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="true"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <inkscape:path-effect
+       effect="spiro"
+       id="path-effect1"
+       is_visible="true"
+       lpeversion="1" />
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       style="fill:none;fill-opacity:0.748016;stroke:#000000;stroke-width:2.64584;stroke-dasharray:none;stroke-opacity:1"
+       d="m 60.511566,34.348354 c 0.002,0.194876 0.002,0.389774 0,0.58465 -0.07578,7.351005 -3.144917,14.627613 -8.356515,19.812424 -5.211599,5.18481 -12.503927,8.216409 -19.855225,8.254302 C 24.948528,63.037624 17.625334,60.081363 12.360562,54.950555 7.0957897,49.819747 3.9517985,42.575165 3.8002434,35.225332 Z"
+       id="path1"
+       transform="matrix(1.1411883,0.01514036,-0.0157137,1.0995518,-2.2630709,-3.4982786)"
+       inkscape:export-filename="BetterEnemyShip.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"
+       inkscape:original-d="m 60.511566,34.348354 c 0.04872,0.194884 18.952496,0.438489 0,0.58465 -18.952495,0.146164 -37.90499,0.292328 -56.7113226,0.292328 z"
+       inkscape:path-effect="#path-effect1" />
+    <path
+       style="fill:none;fill-opacity:0.748016;stroke:#000000;stroke-width:2.96409;stroke-dasharray:none;stroke-opacity:1"
+       d="m 35.396391,33.795096 0.0467,-33.60199536"
+       id="path63" />
+    <path
+       style="fill:none;fill-opacity:0.748016;stroke:#000000;stroke-width:2.96409;stroke-dasharray:none;stroke-opacity:1"
+       d="M 35.336337,33.468848 14.484393,17.395923 35.002708,1.1622671"
+       id="path64" />
+    <rect
+       style="fill:#c20000;fill-opacity:1;stroke:#000000;stroke-width:2.11667;stroke-linecap:square;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect2"
+       width="17.978073"
+       height="17.831909"
+       x="-71.585442"
+       y="77.049919"
+       transform="rotate(-45.354407)"
+       inkscape:export-filename="BasicEnemySub.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <ellipse
+       style="fill:#c20000;fill-opacity:1;stroke:#000000;stroke-width:2.15719;stroke-linecap:square;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="path2"
+       cx="40.267963"
+       cy="105.45676"
+       rx="25.485218"
+       ry="12.915185" />
+    <rect
+       style="fill:#c20000;fill-opacity:1;stroke:#000000;stroke-width:0.962528;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="rect3"
+       width="4.0698671"
+       height="10.354885"
+       x="39.548496"
+       y="81.205009" />
+    <path
+       sodipodi:type="star"
+       style="fill:#c20000;fill-opacity:1;stroke:#000000;stroke-width:2.11667;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="path5"
+       inkscape:flatsided="true"
+       sodipodi:sides="3"
+       sodipodi:cx="12.277709"
+       sodipodi:cy="155.51765"
+       sodipodi:r1="23.211893"
+       sodipodi:r2="11.605947"
+       sodipodi:arg1="0.54257932"
+       sodipodi:arg2="1.5897769"
+       inkscape:rounded="0"
+       inkscape:randomized="0"
+       d="M 32.155903,167.50304 -8.0410331,166.73998 12.718257,132.30994 Z"
+       inkscape:transform-center-x="0.35937179"
+       inkscape:transform-center-y="-2.5560611"
+       transform="matrix(1.6314805,0,0,0.45553096,17.014464,96.455035)"
+       inkscape:export-filename="BasicAllyPlane.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <ellipse
+       style="fill:#c20000;fill-opacity:1;stroke:#000000;stroke-width:2.15719;stroke-linecap:square;stroke-linejoin:bevel;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="path2-8"
+       cx="-167.26492"
+       cy="38.578571"
+       rx="25.485218"
+       ry="12.915185"
+       transform="rotate(-89.377401)" />
+    <path
+       sodipodi:type="star"
+       style="fill:#c20000;fill-opacity:1;stroke:#000000;stroke-width:2.11667;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+       id="path4"
+       inkscape:flatsided="true"
+       sodipodi:sides="3"
+       sodipodi:cx="-11.985382"
+       sodipodi:cy="133.44701"
+       sodipodi:r1="25.8713"
+       sodipodi:r2="12.93565"
+       sodipodi:arg1="0.52685444"
+       sodipodi:arg2="1.574052"
+       inkscape:rounded="0"
+       inkscape:randomized="0"
+       d="m 10.377588,146.45553 -44.810168,-0.14589 22.531426,-38.7338 z"
+       inkscape:transform-center-x="0.025205113"
+       inkscape:transform-center-y="-1.5825368"
+       transform="matrix(0.59850639,0,0,0.24606816,43.89887,166.08332)" />
+    <path
+       style="fill:#c20000;stroke:#000000;stroke-width:4.41942;stroke-linecap:round;stroke-linejoin:round;paint-order:fill markers stroke;fill-opacity:1"
+       d="M 116.56213,244.14689 C 67.245964,238.76043 27.615612,205.76355 15.466127,159.97271 c -1.757236,-6.62294 -3.30695,-15.37185 -3.310508,-18.68946 l -0.0022,-2.07161 31.902668,-2e-4 c 17.546468,-1.1e-4 69.780213,-0.16569 116.074983,-0.36796 l 84.17232,-0.36777 -0.38391,4.09685 c -2.32257,24.78491 -14.33186,49.92284 -32.54089,68.11478 -13.89384,13.88081 -33.91472,25.10178 -53.77055,30.13643 -12.48928,3.16678 -29.7114,4.56111 -41.04589,3.32312 z"
+       id="path3"
+       transform="scale(0.26458366)" />
+    <path
+       style="fill:#c20000;fill-opacity:1;stroke:#000000;stroke-width:4.41942;stroke-linecap:round;stroke-linejoin:round;paint-order:fill markers stroke"
+       d="M 96.283908,90.332729 C 78.902268,76.958003 64.732511,65.843043 64.795559,65.632818 64.858607,65.422593 79.079948,54.043558 96.39854,40.346075 l 31.48835,-24.904516 0.14373,24.872423 c 0.0791,13.679833 0.0791,36.001825 0,49.604427 l -0.14373,24.732001 z"
+       id="path6"
+       transform="scale(0.26458366)" />
+  </g>
+</svg>
